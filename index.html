@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ja" class="h-full bg-amber-50/60 text-slate-800">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ボヤージュ：二重母音マスター冒険記 (Vowel Voyager)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Rounded Japanese fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', 'Fredoka', sans-serif;
+            background-image: radial-gradient(#fef3c7 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .title-font {
+            font-family: 'Fredoka', 'M PLUS Rounded 1c', sans-serif;
+            font-weight: 900;
+        }
+        /* 3D-like bouncy button style */
+        .bouncy-btn {
+            transition: all 0.1s ease;
+            box-shadow: 0 6px 0 0 #4f46e5;
+        }
+        .bouncy-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 0 #4f46e5;
+        }
+        .bouncy-btn-green {
+            transition: all 0.1s ease;
+            box-shadow: 0 6px 0 0 #0d9488;
+        }
+        .bouncy-btn-green:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 0 #0d9488;
+        }
+        .bouncy-btn-orange {
+            transition: all 0.1s ease;
+            box-shadow: 0 6px 0 0 #ea580c;
+        }
+        .bouncy-btn-orange:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 0 #ea580c;
+        }
+        /* Card pop effect */
+        .pop-card {
+            box-shadow: 0 8px 0 0 #e2e8f0;
+            border: 3px solid #cbd5e1;
+        }
+        /* Scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+            border: 2px solid #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col justify-between overflow-x-hidden selection:bg-amber-300 selection:text-amber-900">
+
+    <!-- Top Navigation Bar (Kids Style) -->
+    <header class="border-b-4 border-amber-200 bg-white/90 backdrop-blur sticky top-0 z-50 px-4 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-500 text-white p-2.5 rounded-2xl shadow-md rotate-[-3deg] hover:rotate-[3deg] transition-transform duration-200">
+                    <i class="fa-solid fa-star text-2xl animate-spin" style="animation-duration: 10s;"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-indigo-600 title-font flex items-center gap-1.5">
+                        Voyager <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full border border-indigo-200">ぼうけん</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 font-bold">えいごの「二重母音（にじゅうぼいん）」マスター大作戦！</p>
+                </div>
+            </div>
+            
+            <!-- Global Stats Tracking Dashboard -->
+            <div class="flex items-center gap-3 text-sm bg-indigo-50 p-2 px-4 rounded-2xl border-2 border-indigo-100 shadow-inner">
+                <div class="flex items-center gap-1.5" title="経験値 (XP)">
+                    <span class="text-amber-600 font-extrabold text-base"><i class="fa-solid fa-crown mr-1 text-amber-500"></i><span id="xp-counter">0</span> <span class="text-xs">XP</span></span>
+                </div>
+                <div class="h-5 w-[2px] bg-indigo-200"></div>
+                <div class="flex items-center gap-1.5" title="マスターした単語数">
+                    <span class="text-emerald-600 font-extrabold text-base"><i class="fa-solid fa-book-open mr-1 text-emerald-500"></i><span id="words-mastered">0</span><span class="text-xs">/159語</span></span>
+                </div>
+                <div class="h-5 w-[2px] bg-indigo-200"></div>
+                <div class="flex items-center gap-1.5" title="連続プレイ日数">
+                    <span class="text-orange-600 font-extrabold text-base"><i class="fa-solid fa-fire mr-1 text-orange-500 animate-bounce"></i><span id="streak-counter">1</span><span class="text-xs">日連続</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:py-6 flex flex-col gap-5">
+
+        <!-- Navigation Menu Tabs (Big, Touch-friendly Buttons) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-2 rounded-3xl border-3 border-slate-200 shadow-sm">
+            <button onclick="switchTab('studio')" id="tab-studio" class="tab-btn active-tab flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 rounded-2xl font-black text-sm transition-all duration-200 bg-indigo-500 text-white shadow-[0_4px_0_0_#312e81]">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                <span>① はつおん図鑑</span>
+            </button>
+            <button onclick="switchTab('listening')" id="tab-listening" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 rounded-2xl font-black text-sm transition-all duration-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                <i class="fa-solid fa-volume-high text-lg"></i>
+                <span>② ききとりクイズ</span>
+            </button>
+            <button onclick="switchTab('speaking')" id="tab-speaking" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 rounded-2xl font-black text-sm transition-all duration-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                <i class="fa-solid fa-microphone text-lg"></i>
+                <span>③ こえにだそう！</span>
+            </button>
+            <button onclick="switchTab('vowel-sorter')" id="tab-vowel-sorter" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 rounded-2xl font-black text-sm transition-all duration-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                <i class="fa-solid fa-box-open text-lg"></i>
+                <span>④ グループわけ</span>
+            </button>
+        </div>
+
+        <!-- SCREEN 1: STUDY STUDIO (はつおん図鑑) -->
+        <div id="screen-studio" class="screen-view grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Sidebar with worlds/vowel list -->
+            <div class="lg:col-span-5 bg-white p-4 rounded-3xl border-3 border-slate-200 shadow-sm flex flex-col gap-3 max-h-[600px]">
+                <h3 class="font-black text-lg text-slate-700 flex items-center gap-2 title-font">
+                    <i class="fa-solid fa-map-location-dot text-indigo-500"></i>
+                    <span>ステージをえらぼう！</span>
+                </h3>
+                
+                <!-- Category Select Dropdown & Filter -->
+                <select id="vowel-world-filter" onchange="filterVowelWorld()" class="w-full bg-slate-50 border-3 border-slate-200 rounded-2xl p-3 font-bold text-slate-700 focus:ring-4 focus:ring-indigo-100 focus:outline-none transition-all">
+                    <option value="all">すべてのステージ (159単語)</option>
+                    <option value="EE Jungle">🌳 EEのジャングル (17語)</option>
+                    <option value="OO Cave">💎 OOのどうくつ (21語)</option>
+                    <option value="EA Highlands">⛰️ EAのこうげん (21語)</option>
+                    <option value="AI/AY Valley">🌾 AI/AYのたに (20語)</option>
+                    <option value="OA Forest">🍁 OAのもり (10語)</option>
+                    <option value="OU/OW Meadow">🌼 OU/OWの草原 (23語)</option>
+                    <option value="OI/OY Sea">⛵ OI/OYのうみ (17語)</option>
+                    <option value="Rare Ruins">🏛️ めずらしい遺跡 (30語)</option>
+                </select>
+
+                <!-- Words List -->
+                <div class="flex-grow overflow-y-auto pr-1 flex flex-col gap-2" id="studio-word-list">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Main Interactive Card (Studio Detail Area) -->
+            <div class="lg:col-span-7 bg-white border-3 border-slate-200 rounded-3xl p-5 md:p-8 flex flex-col justify-between min-h-[450px] relative overflow-hidden shadow-sm">
+                
+                <div id="studio-empty" class="flex flex-col items-center justify-center text-center my-auto py-12">
+                    <div class="w-24 h-24 rounded-full bg-indigo-50 border-3 border-dashed border-indigo-200 flex items-center justify-center text-indigo-400 mb-5 animate-bounce">
+                        <i class="fa-solid fa-hand-pointer text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-700 title-font">ひだりのリストから えらんでね！</h3>
+                    <p class="text-sm text-slate-400 mt-2 max-w-sm font-bold">ネイティブの発音をきいたり、マイクに向かって発音の練習ができるよ！</p>
+                </div>
+
+                <div id="studio-active" class="hidden flex-grow flex flex-col justify-between gap-6 relative z-10">
+                    <div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+                            <!-- Left Details -->
+                            <div class="sm:col-span-7 space-y-4">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span id="active-category" class="bg-indigo-100 text-indigo-700 border-2 border-indigo-200 rounded-full px-3 py-1 text-xs font-black"></span>
+                                    <span id="active-team" class="bg-amber-100 text-amber-800 border-2 border-amber-200 rounded-full px-3 py-1 text-xs font-black"></span>
+                                </div>
+                                
+                                <div class="flex flex-col gap-1 mt-2">
+                                    <h2 id="active-word" class="text-5xl md:text-6xl font-black text-indigo-600 title-font tracking-wide"></h2>
+                                    <!-- Big clear Katakana pronunciation display, clean & no labels -->
+                                    <p id="active-ipa" class="text-3xl md:text-4xl font-extrabold text-teal-500"></p>
+                                </div>
+                                
+                                <!-- Japanese Meaning -->
+                                <div class="text-xl text-amber-600 font-black flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-question text-lg"></i> いみ: <span id="active-meaning" class="text-slate-800 underline decoration-amber-400 decoration-4">--</span>
+                                </div>
+                            </div>
+
+                            <!-- Right: Google Image Search Visual Button Card (replaces auto images) -->
+                            <div class="sm:col-span-5 w-full flex flex-col items-center">
+                                <a id="studio-google-search-btn" href="#" target="_blank" class="w-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-indigo-50 to-pink-50 border-3 border-dashed border-indigo-200 hover:border-indigo-400 rounded-2xl transition-all shadow-sm hover:shadow-md group">
+                                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-slate-700 text-2xl mb-3 shadow-sm group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-magnifying-glass text-indigo-500"></i>
+                                    </div>
+                                    <span class="text-sm font-black text-slate-700">📸 しゃしんを見る</span>
+                                    <span class="text-[10px] text-slate-400 font-bold mt-1 text-center">Googleで画像検索して本物の写真を見よう！</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio / Mic Control Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-2">
+                        <button onclick="speakActiveWord()" class="bouncy-btn flex items-center justify-center gap-3 bg-indigo-500 hover:bg-indigo-400 transition-all p-4 rounded-2xl text-white font-black text-base shadow-lg">
+                            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </span>
+                            <span>ネイティブの声をきく</span>
+                        </button>
+
+                        <button onclick="micActiveWord()" id="active-mic-btn" class="bouncy-btn-green flex items-center justify-center gap-3 bg-teal-500 hover:bg-teal-400 transition-all p-4 rounded-2xl text-white font-black text-base shadow-lg">
+                            <span id="mic-status-icon" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-teal-100">
+                                <i class="fa-solid fa-microphone"></i>
+                            </span>
+                            <span id="mic-btn-text">発音のれんしゅう</span>
+                        </button>
+                    </div>
+
+                    <!-- Speech Feedback Box -->
+                    <div id="speech-feedback" class="hidden bg-slate-50 border-3 border-slate-200 rounded-2xl p-4 flex flex-col gap-2 transition-all duration-300">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-slate-400 font-black tracking-wider">発音判定レポート</span>
+                            <span id="accuracy-badge" class="bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black px-2.5 py-0.5 rounded-full"></span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-500">きこえた英語: <strong id="recognized-text" class="text-indigo-600 text-lg ml-1">...</strong></p>
+                        <p id="accuracy-insight" class="text-xs text-slate-600 font-medium"></p>
+                    </div>
+
+                    <!-- Phonics Rule Insights (Easy to read for kids) -->
+                    <div class="bg-amber-50/50 border-3 border-amber-200 rounded-2xl p-4 text-sm text-slate-600 flex flex-col gap-1.5">
+                        <div class="flex items-center gap-1.5 text-amber-700 font-black text-base">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>フォニックスのかんたんコツ！</span>
+                        </div>
+                        <p id="vowel-rules-explanation" class="text-slate-700 font-bold leading-relaxed text-sm"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: LISTEN & MATCH (ききとりクイズ) -->
+        <div id="screen-listening" class="screen-view hidden flex flex-col gap-5">
+            <div class="bg-white border-3 border-slate-200 rounded-3xl p-5 md:p-6 flex flex-col md:flex-row items-center gap-5 justify-between shadow-sm">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-700 title-font flex items-center gap-1.5"><i class="fa-solid fa-circle-play text-indigo-500"></i>英語ききとりゲーム！</h2>
+                    <p class="text-sm text-slate-400 font-bold mt-1">きこえてくる発音をよくきいて、ただしいスペルのボタンをおそう！</p>
+                </div>
+                <!-- Scoreboards -->
+                <div class="flex items-center gap-3 bg-amber-50 p-2 px-4 rounded-2xl border-2 border-amber-200 w-full md:w-auto justify-around">
+                    <div class="text-center">
+                        <div class="text-[10px] font-black text-slate-400 uppercase">せいかい</div>
+                        <div class="text-xl font-black text-emerald-600" id="listen-correct">0</div>
+                    </div>
+                    <div class="h-8 w-[2px] bg-amber-200"></div>
+                    <div class="text-center">
+                        <div class="text-[10px] font-black text-slate-400 uppercase">まちがい</div>
+                        <div class="text-xl font-black text-rose-500" id="listen-failed">0</div>
+                    </div>
+                    <div class="h-8 w-[2px] bg-amber-200"></div>
+                    <div class="text-center">
+                        <div class="text-[10px] font-black text-slate-400 uppercase">のこり</div>
+                        <div class="text-xl font-black text-indigo-600" id="listen-round-limit">10</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Sound Playing Card -->
+                <div class="lg:col-span-5 bg-white border-3 border-slate-200 rounded-3xl p-8 flex flex-col items-center justify-center text-center gap-5 relative overflow-hidden min-h-[250px] shadow-sm">
+                    <button onclick="playListeningAudio()" class="bouncy-btn w-24 h-24 rounded-full bg-indigo-500 hover:bg-indigo-400 flex items-center justify-center text-white text-4xl shadow-lg shadow-indigo-500/30">
+                        <i class="fa-solid fa-volume-high animate-bounce"></i>
+                    </button>
+                    <div>
+                        <h4 class="font-black text-slate-700 text-lg">おとをならす</h4>
+                        <p class="text-xs text-slate-400 font-bold mt-1">なんかいでもきけるよ！よく耳をすませてね。</p>
+                    </div>
+                </div>
+
+                <!-- Answer Board (Big click targets) -->
+                <div class="lg:col-span-7 flex flex-col gap-4 justify-between">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="listening-options-box">
+                        <!-- Loaded via JS -->
+                    </div>
+
+                    <!-- Sorter info pane -->
+                    <div class="bg-white border-3 border-slate-200 p-4 rounded-3xl flex items-center justify-between flex-wrap gap-4 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 animate-ping" id="listen-guide-ping"></span>
+                            <span class="text-sm font-black text-slate-600" id="listen-guide-msg">こたえをえらんでね。</span>
+                        </div>
+
+                        <!-- Mini Search integration for verified results on completion of choice -->
+                        <div id="listen-img-container" class="hidden transition-all duration-300">
+                            <a id="listen-google-search-btn" href="#" target="_blank" class="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-white font-black p-3 px-5 rounded-2xl text-xs shadow-md transition-all scale-100 hover:scale-105">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>📸 しゃしんを見る</span>
+                            </a>
+                        </div>
+
+                        <button onclick="nextListeningRound()" id="next-listening-btn" disabled class="bouncy-btn flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-400 disabled:opacity-40 disabled:pointer-events-none text-white font-black p-3.5 px-6 rounded-2xl transition-all">
+                            <span>つぎへ進む</span> <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: SPEECH ARENA (こえにだそう！) -->
+        <div id="screen-speaking" class="screen-view hidden flex flex-col gap-5">
+            <div class="bg-white border-3 border-slate-200 rounded-3xl p-5 md:p-6 flex flex-col md:flex-row items-center gap-5 justify-between shadow-sm">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-700 title-font flex items-center gap-1.5"><i class="fa-solid fa-microphone text-emerald-500"></i>はつおんアリーナ！</h2>
+                    <p class="text-sm text-slate-400 font-bold mt-1">表示される単語を口に出そう！★５つのパーフェクトをねらえ！</p>
+                </div>
+                <!-- Interactive Waveform (Canvas representation) -->
+                <div class="w-full md:w-56 h-12 bg-slate-50 border-3 border-slate-200 rounded-2xl overflow-hidden flex items-center justify-center p-1 shadow-inner">
+                    <canvas id="mic-waveform" class="w-full h-full opacity-80"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Word Target Dashboard -->
+                <div class="lg:col-span-7 bg-white border-3 border-slate-200 rounded-3xl p-6 md:p-8 flex flex-col justify-between gap-6 relative min-h-[350px] shadow-sm">
+                    <div class="flex items-center justify-between border-b-2 border-slate-100 pb-4">
+                        <span id="speak-category" class="bg-indigo-100 text-indigo-700 border-2 border-indigo-200 px-3 py-1 text-xs rounded-full font-black"></span>
+                        <button onclick="speakTargetWord()" class="text-indigo-500 hover:bg-indigo-50 bg-white border-3 border-slate-200 w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm hover:scale-105 transition-transform" title="おてほんをきく">
+                            <i class="fa-solid fa-volume-high text-lg animate-pulse"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grid splitting word textual information and Google search launch triggers -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center my-auto">
+                        <div class="sm:col-span-7 text-center sm:text-left space-y-2">
+                            <h3 id="speak-target-word" class="text-5xl md:text-6xl font-black text-indigo-600 tracking-wide title-font">--</h3>
+                            <p id="speak-target-ipa" class="text-3xl font-extrabold text-teal-500">--</p>
+                            <p class="text-lg text-amber-600 font-black flex justify-center sm:justify-start items-center gap-1">いみ: <span id="speak-target-meaning" class="text-slate-800">--</span></p>
+                        </div>
+                        
+                        <!-- Search option in visual space -->
+                        <div class="sm:col-span-5 flex flex-col items-center">
+                            <a id="speak-google-search-btn" href="#" target="_blank" class="w-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-indigo-50 to-pink-50 border-3 border-dashed border-indigo-200 hover:border-indigo-400 rounded-2xl transition-all shadow-sm hover:shadow-md group">
+                                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-slate-700 text-xl mb-3 shadow-sm group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-magnifying-glass text-indigo-500"></i>
+                                </div>
+                                <span class="text-xs font-black text-slate-700">📸 しゃしんを見る</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t-2 border-slate-100 pt-4 flex-wrap gap-4">
+                        <span class="text-xs text-slate-400 font-bold">アドバイス: 2つのアルファベットの音を、いきおいよく 1つの音でいおう！</span>
+                        <button onclick="nextSpeakingRound()" class="bouncy-btn flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black p-2.5 px-5 rounded-xl text-xs shadow-md">
+                            <span>パスしてつぎへ</span> <i class="fa-solid fa-forward"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Speech Processing Controls -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="bg-white border-3 border-slate-200 rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4 flex-grow min-h-[220px] shadow-sm">
+                        <button onclick="toggleSpeakingMic()" id="speak-mic-trigger" class="bouncy-btn-green w-24 h-24 rounded-full bg-teal-500 hover:bg-teal-400 text-white text-4xl shadow-lg transition-all flex items-center justify-center relative scale-100 hover:scale-105">
+                            <i class="fa-solid fa-microphone" id="speak-mic-icon"></i>
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-30 animate-ping hidden" id="speak-pulse"></span>
+                        </button>
+
+                        <div id="speak-status-msg" class="text-slate-600 font-extrabold text-sm">マイクをおして、英語をしゃべってみよう！</div>
+
+                        <!-- Star Rating Feedbacks -->
+                        <div class="flex gap-1.5 text-3xl text-slate-200 mt-1" id="star-rating-box">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+
+                    <!-- Recognized texts summary box -->
+                    <div class="bg-slate-50 border-3 border-slate-200 rounded-2xl p-4 flex flex-col gap-1 shadow-inner">
+                        <span class="text-xs text-slate-400 font-black uppercase tracking-wider">ききとれた結果</span>
+                        <p class="text-sm font-bold text-slate-500">きこえた英語: <strong id="speak-captured" class="text-teal-600 text-base">...</strong></p>
+                        <p class="text-xs text-slate-400 font-bold" id="speak-analysis-details">マイクをおしたら、ハッキリ、大きな声でしゃべってね！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: VOWEL TEAM SORTER (スペル仕分けトレジャー) -->
+        <div id="screen-vowel-sorter" class="screen-view hidden flex flex-col gap-5">
+            <div class="bg-white border-3 border-slate-200 rounded-3xl p-5 md:p-6 flex flex-col md:flex-row items-center gap-5 justify-between shadow-sm">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-700 title-font flex items-center gap-1.5"><i class="fa-solid fa-box-open text-amber-500"></i>スペル仕分けのトレジャーハント</h2>
+                    <p class="text-sm text-slate-400 font-bold mt-1">言葉のスペルに注目して、ただしい「宝箱（たからばこ）」に仕分けよう！</p>
+                </div>
+                <div class="flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 px-4 py-2 rounded-2xl">
+                    <span class="text-xs font-black text-slate-400 uppercase">せいかい数:</span>
+                    <span class="text-indigo-600 font-extrabold text-lg" id="sorter-score">0 / 10</span>
+                </div>
+            </div>
+
+            <!-- Drag & Drop sorting pitch -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- Chest Left Side -->
+                <div id="chest-left" class="lg:col-span-4 bg-emerald-50 border-3 border-dashed border-emerald-300 hover:border-emerald-500 rounded-3xl p-6 flex flex-col items-center justify-between text-center min-h-[320px] transition-all shadow-sm" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'left')">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-100 border-2 border-emerald-300 text-emerald-600 flex items-center justify-center text-3xl shadow-md">
+                        <i class="fa-solid fa-vault"></i>
+                    </div>
+                    <div class="my-3">
+                        <h4 class="text-lg font-black text-emerald-800 title-font" id="chest-left-title">-- チーム</h4>
+                        <p class="text-xs text-slate-400 font-bold mt-1">このグループの単語をいれてね</p>
+                    </div>
+                    <div class="w-full bg-white border-2 border-slate-200 rounded-2xl p-2.5 min-h-[90px] flex flex-wrap gap-1.5 justify-center content-start shadow-inner" id="left-bag">
+                        <!-- Left Chest correct item lists loaded in via play actions -->
+                    </div>
+                </div>
+
+                <!-- Word Selection Drag Carrier -->
+                <div class="lg:col-span-4 bg-white border-3 border-slate-200 rounded-3xl p-6 flex flex-col justify-between items-center text-center gap-4 relative shadow-sm">
+                    <span class="text-xs text-indigo-400 font-black uppercase tracking-wider">ドラッグするか、下のボタンをおしてね！</span>
+
+                    <div class="my-auto z-10 w-full flex flex-col items-center gap-3">
+                        
+                        <!-- Search option in visual space -->
+                        <div class="w-full flex flex-col items-center">
+                            <a id="sorter-google-search-btn" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-white font-black rounded-2xl text-xs shadow-md transition-all">
+                                <i class="fa-solid fa-magnifying-glass text-white text-base"></i>
+                                <span>📸 しゃしんを見る</span>
+                            </a>
+                        </div>
+
+                        <!-- Big draggable block -->
+                        <div id="sorter-word-display" class="text-4xl md:text-5xl font-black text-indigo-600 title-font p-5 px-8 bg-indigo-50 border-3 border-indigo-200 rounded-3xl cursor-grab active:cursor-grabbing inline-block shadow-sm" draggable="true" ondragstart="handleDragStart(event)">
+                            --
+                        </div>
+                        <p class="text-lg text-amber-600 font-black">いみ: <span id="sorter-word-meaning" class="text-slate-800">--</span></p>
+                        
+                        <button onclick="playSorterWordAudio()" class="bouncy-btn flex items-center gap-1.5 justify-center bg-indigo-500 hover:bg-indigo-400 text-white font-black px-4 py-2.5 rounded-2xl text-xs shadow-md">
+                            <i class="fa-solid fa-volume-high"></i> 音声をきく
+                        </button>
+                    </div>
+
+                    <!-- Touch Navigation buttons (Critical mobile backups) -->
+                    <div class="w-full grid grid-cols-2 gap-3 mt-2">
+                        <button onclick="clickSortVowel('left')" class="bouncy-btn-green bg-teal-500 hover:bg-teal-400 text-white text-xs font-black p-3.5 rounded-2xl shadow-md">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> ひだりの箱へ
+                        </button>
+                        <button onclick="clickSortVowel('right')" class="bouncy-btn bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-black p-3.5 rounded-2xl shadow-md">
+                            みぎの箱へ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chest Right Side -->
+                <div id="chest-right" class="lg:col-span-4 bg-indigo-50 border-3 border-dashed border-indigo-300 hover:border-indigo-500 rounded-3xl p-6 flex flex-col items-center justify-between text-center min-h-[320px] transition-all shadow-sm" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'right')">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-100 border-2 border-indigo-300 text-indigo-600 flex items-center justify-center text-3xl shadow-md">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <div class="my-3">
+                        <h4 class="text-lg font-black text-indigo-800 title-font" id="chest-right-title">-- チーム</h4>
+                        <p class="text-xs text-slate-400 font-bold mt-1">このグループの単語をいれてね</p>
+                    </div>
+                    <div class="w-full bg-white border-2 border-slate-200 rounded-2xl p-2.5 min-h-[90px] flex flex-wrap gap-1.5 justify-center content-start shadow-inner" id="right-bag">
+                        <!-- Right Chest items loaded in -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Notification Toast Box -->
+        <div id="toast" class="fixed bottom-4 right-4 z-[9999] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-white border-3 border-slate-300 shadow-2xl p-4 rounded-3xl flex items-center gap-3 max-w-sm">
+            <span id="toast-icon" class="text-2xl text-emerald-400"><i class="fa-solid fa-circle-check"></i></span>
+            <div>
+                <h5 id="toast-title" class="font-black text-sm text-slate-700">通知</h5>
+                <p id="toast-message" class="text-xs text-slate-400 font-bold mt-0.5">せいこうしました！</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t-4 border-amber-200 bg-white py-4 px-4 text-center text-xs text-slate-400 font-bold">
+        <p>&copy; 2026 Vowel Voyager. えいごの発音を楽しく学び、カタカナ英語をマスターしよう！</p>
+        <p class="mt-1">Google ChromeやSafariなどの最新ブラウザでの音声認識（マイク）に対応しています。</p>
+    </footer>
+
+    <script>
+        /* ------------------ JAPANESE COMPREHENSIVE WORD DATABASE ------------------ */
+        const wordsDatabase = [
+            // EE Jungle (17)
+            { word: "see", team: "ee", ipa: "シー", soundType: "長いイーの音", category: "EE Jungle", meaning: "見る (みる)", katakana: "シー", hint: "日本語の「シー」より、前歯をしっかり近づけて空気をするどく出すよ！", imgQuery: "見る" },
+            { word: "meet", team: "ee", ipa: "ミート", soundType: "長いイーの音", category: "EE Jungle", meaning: "会う (あう)", katakana: "ミート", hint: "「ト」は母音の「o」を入れずに、息だけで「t」と短く止めるのがコツ！", imgQuery: "友達" },
+            { word: "feet", team: "ee", ipa: "フィート", soundType: "長いイーの音", category: "EE Jungle", meaning: "足 (両足)", katakana: "フィート", hint: "「F」は上の前歯を下唇にかるく当てて、隙間から息をふき出すよ。", imgQuery: "足元" },
+            { word: "tree", team: "ee", ipa: "トゥリー", soundType: "長いイーの音", category: "EE Jungle", meaning: "木 (き)", katakana: "トゥリー", hint: "「ト」じゃなくて「チュリー」に近い音で始めると一気にネイティブっぽくなる！", imgQuery: "木" },
+            { word: "free", team: "ee", ipa: "フリー", soundType: "長いイーの音", category: "EE Jungle", meaning: "自由・無料", katakana: "フリー", hint: "最初の「F」で息をしっかり出し、その後すぐに舌を奥に引いて「r」に繋げよう。", imgQuery: "自由" },
+            { word: "green", team: "ee", ipa: "グリーン", soundType: "長いイーの音", category: "EE Jungle", meaning: "緑 (みどり)", katakana: "グリーン", hint: "最後の「n」は、舌の先を上の歯茎の裏にぴったりくっつけて鼻から音を通そう。", imgQuery: "緑色" },
+            { word: "sleep", team: "ee", ipa: "スリープ", soundType: "長いイーの音", category: "EE Jungle", meaning: "眠る (ねむる)", katakana: "スリープ", hint: "「ス」ではなく「s」単体の息の音から始め、一気にスリィープと発音してね。", imgQuery: "睡眠" },
+            { word: "keep", team: "ee", ipa: "キープ", soundType: "長いイーの音", category: "EE Jungle", meaning: "保つ・キープする", katakana: "キープ", hint: "最後の「p」は口をしっかり閉じた状態から、息だけをパッと出す感じで。", imgQuery: "持ち続ける" },
+            { word: "beef", team: "ee", ipa: "ビーフ", soundType: "長いイーの音", category: "EE Jungle", meaning: "牛肉 (ぎゅうにく)", katakana: "ビーフ", hint: "ビーのあとに「フ」を「F」の形で。唇を噛んで息だけを出してね。", imgQuery: "牛肉" },
+            { word: "week", team: "ee", ipa: "ウィーク", soundType: "長いイーの音", category: "EE Jungle", meaning: "週 (しゅう)", katakana: "ウィーク", hint: "唇をしっかり丸めて「ウ」の口を作ってから、勢いよく「ウィー」と広げて！", imgQuery: "カレンダー" },
+            { word: "beetle", team: "ee", ipa: "ビートル", soundType: "長いイーの音", category: "EE Jungle", meaning: "カブトムシ・甲虫", katakana: "ビートル", hint: "アメリカ英語では、真ん中の「t」の音が優しく「d」や「l」に近い軽い音に変化するよ。", imgQuery: "カブトムシ" },
+            { word: "between", team: "ee", ipa: "ビトウィーン", soundType: "長いイーの音", category: "EE Jungle", meaning: "〜の間に", katakana: "ビトウィーン", hint: "トウィの部分は、口を小さく丸めてから「ウィーン」と一気に発声しよう。", imgQuery: "間" },
+            { word: "screen", team: "ee", ipa: "スクリーン", soundType: "長いイーの音", category: "EE Jungle", meaning: "画面 (がめん)", katakana: "スクリーン", hint: "「s・k・r」の3つの子音が重なるよ。「スク」ではなく、息の音だけで始めよう。", imgQuery: "モニター画面" },
+            { word: "cheerful", team: "ee", ipa: "チアフル", soundType: "長いイーの音", category: "EE Jungle", meaning: "陽気な・元気な", katakana: "チアフル", hint: "「チア」の部分は口を少し突き出すように「チ」と言ってから、なめらかに繋げて。", imgQuery: "笑顔" },
+            { word: "feeding", team: "ee", ipa: "フィーディング", soundType: "長いイーの音", category: "EE Jungle", meaning: "エサやり", katakana: "フィーディング", hint: "「F」の発音から始まり、最後の「ng」は「グ」をハッキリ言わずに鼻へ抜く音。", imgQuery: "餌やり" },
+            { word: "succeed", team: "ee", ipa: "サクシード", soundType: "長いイーの音", category: "EE Jungle", meaning: "成功する", katakana: "サクシード", hint: "真ん中の「cc」は「クシ」と発音するよ。「サク・スィード」のようにメリハリをつけてね。", imgQuery: "ガッツポーズ" },
+            { word: "pioneer", team: "ee", ipa: "パイオニア", soundType: "長いイーの音", category: "EE Jungle", meaning: "開拓者・先駆者", katakana: "パイオニア", hint: "英語では最後が「ニア（r）」で終わるよ。舌を少し引いてこもった音にしよう。", imgQuery: "冒険" },
+
+            // OO Cave (21)
+            { word: "food", team: "oo", ipa: "フード", soundType: "長いウーの音", category: "OO Cave", meaning: "食べ物 (たべもの)", katakana: "フード", hint: "洋服のフード（hood）と違って、こちらは「F」で始まり、さらに唇をタコのように丸めます。", imgQuery: "料理" },
+            { word: "moon", team: "oo", ipa: "ムーン", soundType: "長いウーの音", category: "OO Cave", meaning: "月 (つき)", katakana: "ムーン", hint: "「ムー」と唇を突き出し、最後は舌の先を上の裏につけて「ン」と響かせます。", imgQuery: "満月" },
+            { word: "spoon", team: "oo", ipa: "スプーン", soundType: "長いウーの音", category: "OO Cave", meaning: "スプーン", katakana: "スプーン", hint: "「ス」は息だけ。プーの時にしっかり唇を丸く突き出すと綺麗な響きになります。", imgQuery: "スプーン" },
+            { word: "room", team: "oo", ipa: "ルーム", soundType: "長いウーの音", category: "OO Cave", meaning: "部屋 (へや)", katakana: "ルーム", hint: "「R」から始まるので、最初に小さな「ゥ」を言う準備をして「ゥルーム」と発音してね。", imgQuery: "子供部屋" },
+            { word: "cool", team: "oo", ipa: "クール", soundType: "長いウーの音", category: "OO Cave", meaning: "涼しい・かっこいい", katakana: "クール", hint: "最後の「l」は、舌の先を前歯の裏につけて「ウ」に近い音でピタッと止めます。", imgQuery: "氷" },
+            { word: "zoo", team: "oo", ipa: "ズー", soundType: "長いウーの音", category: "OO Cave", meaning: "動物園 (どうぶつえん)", katakana: "ズー", hint: "「Z」はハチが飛ぶように、前歯の隙間から「ズーー」と音を振動させてね。", imgQuery: "動物園" },
+            { word: "boot", team: "oo", ipa: "ブート", soundType: "長いウーの音", category: "OO Cave", meaning: "ブーツ (片足)", katakana: "ブート", hint: "日本語の「ブー」よりもしっかり唇を丸め、最後の「t」は一瞬息を止めて破裂させて。", imgQuery: "長靴" },
+            { word: "tool", team: "oo", ipa: "ツール", soundType: "長いウーの音", category: "OO Cave", meaning: "道具 (どうぐ)", katakana: "ツール", hint: "日本語のつ（tsu）にならないように、舌先を歯茎に当てて「トゥー」と発音しよう。", imgQuery: "工具" },
+            { word: "smooth", team: "oo", ipa: "スムース", soundType: "長いウーの音", category: "OO Cave", meaning: "なめらかな", katakana: "スムース", hint: "最後の「th」は、舌の先を上の歯で軽く挟んで「ズ」と声を出す感じだよ。", imgQuery: "シルク" },
+            { word: "loop", team: "oo", ipa: "ループ", soundType: "長いウーの音", category: "OO Cave", meaning: "輪・ループ", katakana: "ループ", hint: "「L」で始まるので、最初から舌の先を上の前歯の裏に当ててから「ルー」と発音します。", imgQuery: "輪っか" },
+            { word: "book", team: "oo", ipa: "ブック", soundType: "短いウの音", category: "OO Cave", meaning: "本 (ほん)", katakana: "ブック", hint: "長い「ブーー」ではなく、お腹に少し力を入れて「ブッ」と短く発音するのが本物の音！", imgQuery: "絵本" },
+            { word: "look", team: "oo", ipa: "ルック", soundType: "短いウの音", category: "OO Cave", meaning: "見る (みる)", katakana: "ルック", hint: "こちらも短いウです。舌の先をしっかり上につけてから、短く「ルッ」と発音してね。", imgQuery: "虫眼鏡" },
+            { word: "good", team: "oo", ipa: "グッド", soundType: "短いウの音", category: "OO Cave", meaning: "良い (よい)", katakana: "グッド", hint: "「グーー」と伸ばさずに、短く「グッ」と言ってから、最後に「d」を小さく「ド」と添える。", imgQuery: "いいね" },
+            { word: "foot", team: "oo", ipa: "フット", soundType: "短いウの音", category: "OO Cave", meaning: "足 (片足)", katakana: "フット", hint: "「F」の発声（下唇を噛む）をしてから、一瞬で「フッ」と短く切るように発音しよう。", imgQuery: "足跡" },
+            { word: "wood", team: "oo", ipa: "ウッド", soundType: "短いウの音", category: "OO Cave", meaning: "木材 (もくざい)", katakana: "ウッド", hint: "唇をすぼめて「ウッ」と鋭く。発音しないと、ただの「ud（アド）」に聞こえちゃうよ。", imgQuery: "薪" },
+            { word: "cook", team: "oo", ipa: "クック", soundType: "短いウの音", category: "OO Cave", meaning: "料理する", katakana: "クック", hint: "日本語の「コック」ではなく、英語では短い「ウ」を使って「クッ(k)」と発音するよ。", imgQuery: "クッキング" },
+            { word: "hook", team: "oo", ipa: "フック", soundType: "短いウの音", category: "OO Cave", meaning: "フック・かぎ", katakana: "フック", hint: "ため息をはき出すように「ハッ」と息を出してから、短い「ウ」で「フッ」とつなげます。", imgQuery: "フック" },
+            { word: "shook", team: "oo", ipa: "シュック", soundType: "短いウの音", category: "OO Cave", meaning: "揺らした (shakeの過去形)", katakana: "シュック", hint: "静かにするときの「シュー」という口の形をしてから、一瞬で「シュッ」と短く発音します。", imgQuery: "揺れる" },
+            { word: "wool", team: "oo", ipa: "ウール", soundType: "短いウの音", category: "OO Cave", meaning: "羊毛 (ウール)", katakana: "ウール", hint: "最初の「w」でしっかり口をすぼめ、最後の「l」で舌を天井につけるので、かなり口が動くよ！", imgQuery: "毛糸" },
+            { word: "blood", team: "oo", ipa: "ブラッド", soundType: "例外: アの音", category: "OO Cave", meaning: "血液 (ち)", katakana: "ブラッド", hint: "この「oo」は例外で、日本語の「ア」に近い、鋭い「ブラッ(d)」という音になります。", imgQuery: "赤い液体" },
+            { word: "flood", team: "oo", ipa: "フラッド", soundType: "例外: アの音", category: "OO Cave", meaning: "洪水 (こうずい)", katakana: "フラッド", hint: "bloodと同じく、短い「ア」に近い発音だよ。スペルに騙されずに「フラッド」と発音しよう。", imgQuery: "大雨" },
+
+            // EA Highlands (21)
+            { word: "tea", team: "ea", ipa: "ティー", soundType: "長いイーの音", category: "EA Highlands", meaning: "お茶・紅茶", katakana: "ティー", hint: "舌の先を歯茎の裏にしっかり押し当ててから、はじくように「ティー」と発音してね。", imgQuery: "紅茶" },
+            { word: "meat", team: "ea", ipa: "ミート", soundType: "長いイーの音", category: "EA Highlands", meaning: "肉 (にく)", katakana: "ミート", hint: "「meet（会う）」と全く同じ発音だよ。口を横にめいっぱい引いて「ミーー」と伸ばそう。", imgQuery: "お肉" },
+            { word: "read", team: "ea", ipa: "リード", soundType: "長いイーの音", category: "EA Highlands", meaning: "読む (よむ)", katakana: "リード", hint: "Rから始まるので、口を丸く「ウ」の形にしてから「ゥリー(d)」と声を出すのが正解！", imgQuery: "読書" },
+            { word: "seat", team: "ea", ipa: "シート", soundType: "長いイーの音", category: "EA Highlands", meaning: "席 (せき)", katakana: "シート", hint: "「し」ではなく、鋭い「スィー」の音だよ。日本語のシートよりもハッキリ息を出してね。", imgQuery: "椅子" },
+            { word: "eat", team: "ea", ipa: "イート", soundType: "長いイーの音", category: "EA Highlands", meaning: "食べる (たべる)", katakana: "イート", hint: "「イー」と横に大きく口を引いて、最後の「t」は一瞬息を止めてから「ッ」と破裂音だけで。", imgQuery: "食べる" },
+            { word: "clean", team: "ea", ipa: "クリーン", soundType: "長いイーの音", category: "EA Highlands", meaning: "きれいな・そうじする", katakana: "クリーン", hint: "「ク」はほとんど息の音だけ。すぐに「リー」に繋げて、舌を前歯の裏に押し当てよう。", imgQuery: "掃除" },
+            { word: "dream", team: "ea", ipa: "ドリーム", soundType: "長いイーの音", category: "EA Highlands", meaning: "夢 (ゆめ)", katakana: "ドリーム", hint: "「ド」ではなく「ジュ」に近い「ジュリーム」の音で発音すると、ネイティブそのもの！", imgQuery: "夜空" },
+            { word: "leaf", team: "ea", ipa: "リーフ", soundType: "長いイーの音", category: "EA Highlands", meaning: "葉っぱ (はっぱ)", katakana: "リーフ", hint: "Lなので舌先を天井につけて「リー」、最後は下唇を優しく噛んで「F」の息をだそう。", imgQuery: "木の葉" },
+            { word: "speak", team: "ea", ipa: "スピーク", soundType: "長いイーの音", category: "EA Highlands", meaning: "話す (はなす)", katakana: "スピーク", hint: "「ス」は息だけ。続く「ピー」をしっかり強く発音して、最後は「k」の破裂音で止めます。", imgQuery: "おしゃべり" },
+            { word: "please", team: "ea", ipa: "プリーズ", soundType: "長いイーの音", category: "EA Highlands", meaning: "お願いします", katakana: "プリーズ", hint: "最後の「se」は「ズ」とハチの羽音のようにしっかり喉を震わせて発音してね。", imgQuery: "祈る" },
+            { word: "head", team: "ea", ipa: "ヘッド", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "頭 (あたま)", katakana: "ヘッド", hint: "スペルは「ea」だけど、これは例外で「エ」と短く発音するよ。「ヘッ(d)」と短く発音しよう。", imgQuery: "頭" },
+            { word: "bread", team: "ea", ipa: "ブレッド", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "パン", katakana: "ブレッド", hint: "日本語の「食パン」のパン。発音は「ブレット」に近く、短い「エ」の音です。", imgQuery: "食パン" },
+            { word: "ready", team: "ea", ipa: "レディ", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "準備ができた", katakana: "レディ", hint: "Rから始まるので「ゥレディ」と発音。これも「ea」を「エ」と短く言うパターンです。", imgQuery: "準備完了" },
+            { word: "health", team: "ea", ipa: "ヘルス", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "健康 (けんこう)", katakana: "ヘルス", hint: "最後の「th」は、舌先を前歯で優しく挟んで息をふき出すよ。「ス」にならないように注意！", imgQuery: "健康" },
+            { word: "death", team: "ea", ipa: "デス", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "死 (し)", katakana: "デス", hint: "短い「デ」の後に、舌先を軽く噛んで息をすーっと出す「th」の音が重なります。", imgQuery: "ドクロ" },
+            { word: "heavy", team: "ea", ipa: "ヘビー", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "重い (おもい)", katakana: "ヘビー", hint: "真ん中の「v」は、上の歯で下唇を軽くタッチして振動させる「ヴ」の音だよ。", imgQuery: "重いダンベル" },
+            { word: "sweater", team: "ea", ipa: "セーター", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "セーター", katakana: "セーター", hint: "英語では「スウェター」に近いよ。アメリカ英語では「t」が優しく「d」に近い音になる。", imgQuery: "セーター" },
+            { word: "breakfast", team: "ea", ipa: "ブレックファスト", soundType: "例外: 短いエの音", category: "EA Highlands", meaning: "朝食 (ちょうしょく)", katakana: "ブレックファスト", hint: "前半を「ブレッ(k)」と短く発音して、後半の「ファスト」は弱くサラッと言い抜けます。", imgQuery: "朝ごはん" },
+            { word: "break", team: "ea", ipa: "ブレイク", soundType: "例外: エイの音", category: "EA Highlands", meaning: "壊す・休憩", katakana: "ブレイク", hint: "これも珍しい例外！「イー」ではなく、「エ」から「イ」へ滑らかにつなぐ「エイ」の音だよ。", imgQuery: "おやつの時間" },
+            { word: "steak", team: "ea", ipa: "ステーキ", soundType: "例外: エイの音", category: "EA Highlands", meaning: "ステーキ", katakana: "ステーキ", hint: "日本語のように「テー」と伸ばすのではなく、英語らしく「ステイク」と発音するのがコツ！", imgQuery: "ステーキ" },
+            { word: "great", team: "ea", ipa: "グレイト", soundType: "例外: エイの音", category: "EA Highlands", meaning: "偉大な・すごい", katakana: "グレイト", hint: "「グレート」ではなく「グレィッ(t)」。「レイ」の部分で二重母音の「ei」を響かせよう。", imgQuery: "親指" },
+
+            // AI/AY Valley (20)
+            { word: "rain", team: "ai", ipa: "レイン", soundType: "エイの音", category: "AI/AY Valley", meaning: "雨 (あめ)", katakana: "レイン", hint: "「R」の丸い唇から「ゥレイ」と言って、最後は舌を上につけて「ン」と響かせます。", imgQuery: "雨" },
+            { word: "train", team: "ai", ipa: "トレイン", soundType: "エイの音", category: "AI/AY Valley", meaning: "電車 (でんしゃ)", katakana: "トレイン", hint: "「ト」を「チュ」に近い音にして「チュレイン」と言うと、すごくカッコよく聞こえるよ！", imgQuery: "電車" },
+            { word: "main", team: "ai", ipa: "メイン", soundType: "エイの音", category: "AI/AY Valley", meaning: "主な・メインの", katakana: "メイン", hint: "「メ」から「イ」へ一息で滑らかにつなげて、最後に「ン」を鼻に抜きます。", imgQuery: "大通り" },
+            { word: "wait", team: "ai", ipa: "ウェイト", soundType: "エイの音", category: "AI/AY Valley", meaning: "待つ (まつ)", katakana: "ウェイト", hint: "唇をすぼめてから「ウェイ」と発声し、最後は「t」の破裂音でしっかり止めます。", imgQuery: "待合室" },
+            { word: "paint", team: "ai", ipa: "ペイント", soundType: "エイの音", category: "AI/AY Valley", meaning: "絵の具・ぬる", katakana: "ペイント", hint: "「ペイ」の後に「ン」を挟み、最後の「t」は一瞬息を止めるだけでOK！", imgQuery: "絵の具" },
+            { word: "sail", team: "ai", ipa: "セイル", soundType: "エイの音", category: "AI/AY Valley", meaning: "航海する・帆", katakana: "セイル", hint: "「セイ」のあとに、舌の先を前歯の後ろにくっつけて、こもった「ル」の音を出します。", imgQuery: "ヨット" },
+            { word: "brain", team: "ai", ipa: "ブレイン", soundType: "エイの音", category: "AI/AY Valley", meaning: "脳 (のう)", katakana: "ブレイン", hint: "「ブ」は唇を閉じて一瞬で出し、すぐに「レィン」と滑らかに二重母音へ移行して。", imgQuery: "脳ひらめき" },
+            { word: "tail", team: "ai", ipa: "テイル", soundType: "エイの音", category: "AI/AY Valley", meaning: "しっぽ", katakana: "テイル", hint: "「テイ」の最後に舌先を上顎の裏にくっつけて「ル」の音を溜め込むように止めます。", imgQuery: "しっぽ" },
+            { word: "chain", team: "ai", ipa: "チェイン", soundType: "エイの音", category: "AI/AY Valley", meaning: "鎖・チェーン", katakana: "チェイン", hint: "口を突き出すように「チェ」と発声し、なめらかに「チェィン」と伸ばしましょう。", imgQuery: "鎖" },
+            { word: "raisin", team: "ai", ipa: "レイズン", soundType: "エイの音", category: "AI/AY Valley", meaning: "レーズン", katakana: "レイズン", hint: "「レイ」の後に、歯茎を震わせて「ズン」とハチの羽音のような濁りを入れてね。", imgQuery: "レーズン" },
+            { word: "day", team: "ay", ipa: "デイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "日・1日", katakana: "デイ", hint: "日本語の「デー」と平たく伸ばすのではなく、「デ」から「イ」へ一気に滑らせて。", imgQuery: "カレンダー" },
+            { word: "say", team: "ay", ipa: "セイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "言う (いう)", katakana: "セイ", hint: "日本語の「せい」よりも、最初の「s」を鋭い息の音でしっかり強調して発音しよう。", imgQuery: "おしゃべり" },
+            { word: "play", team: "ay", ipa: "プレイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "遊ぶ・演奏する", katakana: "プレイ", hint: "「プ」のあとに、すぐに舌先を天井にくっつけて「レィ」と弾くように音を出します。", imgQuery: "外で遊ぶ" },
+            { word: "may", team: "ay", ipa: "メイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "〜かもしれない・5月", katakana: "メイ", hint: "口をしっかり閉じた「m」のハミング音から「メィ」と広げていくよ。", imgQuery: "こいのぼり" },
+            { word: "way", team: "ay", ipa: "ウェイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "道・やり方", katakana: "ウェイ", hint: "「ウ」の極小の口の形から、一気に「ウェイ」と大きな口に解放するのがコツ。", imgQuery: "道" },
+            { word: "clay", team: "ay", ipa: "クレイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "粘土 (ねんど)", katakana: "クレイ", hint: "クは息の音だけ。すぐに「レイ」とつなげます。lの音なので舌を上につけてね。", imgQuery: "粘土" },
+            { word: "stay", team: "ay", ipa: "ステイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "滞在する・とどまる", katakana: "ステイ", hint: "「ス」の息の後、強い「テ」に繋げ、「スティ」と後ろの音を短く弱く添えます。", imgQuery: "ホテル客室" },
+            { word: "gray", team: "ay", ipa: "グレイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "灰色 (はいいろ)", katakana: "グレイ", hint: "rの音なので、グの発音の時からすでに舌を少し引いてこもらせる準備をします。", imgQuery: "灰色" },
+            { word: "tray", team: "ay", ipa: "トレイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "トレイ・お盆", katakana: "トレイ", hint: "これも「チュレイ」に近い摩擦のある音で始めると、一気に発音が本格的になるよ！", imgQuery: "トレイ" },
+            { word: "away", team: "ay", ipa: "アウェイ", soundType: "エイの音", category: "AI/AY Valley", meaning: "離れて・あちらへ", katakana: "アウェイ", hint: "最初の「ア」はすごく弱く曖昧（あいまい）に言い、後ろの「ウェイ」を強く主張して。", imgQuery: "遠くへ" },
+
+            // OA Forest (10)
+            { word: "boat", team: "oa", ipa: "ボート", soundType: "オウの音", category: "OA Forest", meaning: "ボート", katakana: "ボート", hint: "カタカナの「ボート」と違い、英語は「オ」から「ウ」へ滑る「ボゥト」だよ！", imgQuery: "ヨット" },
+            { word: "coat", team: "oa", ipa: "コート", soundType: "オウの音", category: "OA Forest", meaning: "コート・上着", katakana: "コート", hint: "「コー」と平たく伸ばすのではなく、口を徐々にすぼめて「コゥッ(t)」と言おう。", imgQuery: "上着コート" },
+            { word: "road", team: "oa", ipa: "ロード", soundType: "オウの音", category: "OA Forest", meaning: "道路 (どうろ)", katakana: "ロード", hint: "Rから始まるので「ゥロゥド」。load（積む）と間違えないよう舌先はどこにも付けない！", imgQuery: "まっすぐな道路" },
+            { word: "soap", team: "oa", ipa: "ソープ", soundType: "オウの音", category: "OA Forest", meaning: "石鹸 (せっけん)", katakana: "ソープ", hint: "sの息の音を鋭く出してから「ソゥ」とつなげ、最後は「p」で口を優しく閉じて息を破裂。", imgQuery: "せっけん泡" },
+            { word: "goat", team: "oa", ipa: "ゴート", soundType: "オウの音", category: "OA Forest", meaning: "ヤギ", katakana: "ゴート", hint: "「ゴゥ」と唇をしっかりすぼめ、最後の「t」は一瞬息を止めるような破裂音で。", imgQuery: "ヤギ" },
+            { word: "toad", team: "oa", ipa: "トード", soundType: "オウの音", category: "OA Forest", meaning: "ヒキガエル", katakana: "トード", hint: "舌先をしっかり歯茎につけて「トゥ」と発声し、なめらかに「トゥォゥ(d)」と繋げます。", imgQuery: "カエル" },
+            { word: "float", team: "oa", ipa: "フロート", soundType: "オウの音", category: "OA Forest", meaning: "浮く・浮かぶ", katakana: "フロート", hint: "下唇を噛む「F」の後に、舌先を上につける「L」を入れて、そこから「フロゥト」！", imgQuery: "浮き輪で浮かぶ" },
+            { word: "loaf", team: "oa", ipa: "ローフ", soundType: "オウの音", category: "OA Forest", meaning: "パンの塊", katakana: "ローフ", hint: "Lから始まるので「ロゥ」。最後は「F」の形にして、唇の隙間から息をふき出そう。", imgQuery: "食パンの塊" },
+            { word: "board", team: "oa", ipa: "ボード", soundType: "オの音 + r", category: "OA Forest", meaning: "板・ボード", katakana: "ボード", hint: "これは例外的な音！「オゥ」ではなく、喉の奥を開いた「オー」の後に舌を引く「r」だよ。", imgQuery: "木材の板" },
+            { word: "coach", team: "oa", ipa: "コーチ", soundType: "オウの音", category: "OA Forest", meaning: "コーチ・指導者", katakana: "コーチ", hint: "「コゥ」と言った後に、唇を少し丸めて突き出しながら「チ」と鋭く息を放ちます。", imgQuery: "野球の監督" },
+
+            // OU/OW Meadow (23)
+            { word: "house", team: "ou", ipa: "ハウス", soundType: "アウの音", category: "OU/OW Meadow", meaning: "家 (いえ)", katakana: "ハウス", hint: "「ハ」から「ウ」へ一息でなめらかにつなげ、最後は「s」の息をしっかり出そう。", imgQuery: "かわいいお家" },
+            { word: "mouth", team: "ou", ipa: "マウス", soundType: "アウの音", category: "OU/OW Meadow", meaning: "口 (くち)", katakana: "マウス", hint: "ネズミのマウス（mouse）と違って、最後は舌を歯で優しく挟んで息を出す「th」だよ！", imgQuery: "開いたお口" },
+            { word: "round", team: "ou", ipa: "ラウンド", soundType: "アウの音", category: "OU/OW Meadow", meaning: "丸い (まるい)", katakana: "ラウンド", hint: "「ゥラゥンド」と発音。最後は「d」の破裂音で、舌を上につけて小さく止めます。", imgQuery: "丸い地球" },
+            { word: "sound", team: "ou", ipa: "サウンド", soundType: "アウの音", category: "OU/OW Meadow", meaning: "音 (おと)", katakana: "サウンド", hint: "最初の「s」を鋭く発音してから、一気に「サゥンド」と口を動かしてね。", imgQuery: "音符キラキラ" },
+            { word: "loud", team: "ou", ipa: "ラウド", soundType: "アウの音", category: "OU/OW Meadow", meaning: "大きい音の", katakana: "ラウド", hint: "Lから始まるので、舌先をしっかり前歯の裏につけてから「ラゥ(d)」と発音しよう。", imgQuery: "スピーカー大音量" },
+            { word: "out", team: "ou", ipa: "アウト", soundType: "アウの音", category: "OU/OW Meadow", meaning: "外に (そとに)", katakana: "アウト", hint: "「ア」をハッキリ言い、一瞬で「ウ」にすぼめ、最後は「t」の破裂音だけで切ります。", imgQuery: "外に飛び出す" },
+            { word: "couch", team: "ou", ipa: "カウチ", soundType: "アウの音", category: "OU/OW Meadow", meaning: "ソファ", katakana: "カウチ", hint: "「カゥ」と言った後、すぐに口を突き出すようにして「チ」と息を出します。", imgQuery: "ふかふかソファ" },
+            { word: "pound", team: "ou", ipa: "パウンド", soundType: "アウの音", category: "OU/OW Meadow", meaning: "ポンド (重さ/通貨)", katakana: "パウンド", hint: "「p」の破裂から始まり、なめらかに「パゥンド」へつなげて発音してね。", imgQuery: "秤の重り" },
+            { word: "cloud", team: "ou", ipa: "クラウド", soundType: "アウの音", category: "OU/OW Meadow", meaning: "雲 (くも)", katakana: "クラウド", hint: "「ク」は息だけ。すぐに「ラゥ」とつなげて、最後は「d」を小さく添えます。", imgQuery: "白い雲" },
+            { word: "now", team: "ow", ipa: "ナウ", soundType: "アウの音", category: "OU/OW Meadow", meaning: "今 (いま)", katakana: "ナウ", hint: "「ナ」から唇をすぼめて「ウ」へ。一息で一気に言うのが英語のowのコツ！", imgQuery: "時計今" },
+            { word: "how", team: "ow", ipa: "ハウ", soundType: "アウの音", category: "OU/OW Meadow", meaning: "どのように", katakana: "ハウ", hint: "ため息を出すように「ハ」と言ってから、すぐ唇を丸めて「ゥ」と繋げます。", imgQuery: "考える疑問" },
+            { word: "cow", team: "ow", ipa: "カウ", soundType: "アウの音", category: "OU/OW Meadow", meaning: "牛 (うし)", katakana: "カウ", hint: "のどの奥から「カッ」と音を出し、すぐに「ゥ」へと滑らかに繋げます。", imgQuery: "ホルスタイン牛" },
+            { word: "town", team: "ow", ipa: "タウン", soundType: "アウの音", category: "OU/OW Meadow", meaning: "町 (まち)", katakana: "タウン", hint: "「タゥ」と言ってから、舌先をしっかり歯茎の裏につけて鼻に抜く「n」で止めます。", imgQuery: "かわいい街並み" },
+            { word: "down", team: "ow", ipa: "ダウン", soundType: "アウの音", category: "OU/OW Meadow", meaning: "下に (したに)", katakana: "ダウン", hint: "「ダゥ」と言って、最後は舌先をくっつけて響かせる「n」の音を意識して。", imgQuery: "下向き矢印" },
+            { word: "brown", team: "ow", ipa: "ブラウン", soundType: "アウの音", category: "OU/OW Meadow", meaning: "茶色 (ちゃいろ)", katakana: "ブラウン", hint: "「ブ」のあとに「ラゥン」と、舌をどこにも触れさせずにこもらせるように繋げて。", imgQuery: "チョコレート茶色" },
+            { word: "crowd", team: "ow", ipa: "クラウド", soundType: "アウの音", category: "OU/OW Meadow", meaning: "人混み (ひとごみ)", katakana: "クラウド", hint: "「ク」は息だけ。すぐに「ラゥ」と繋げ、最後は「d」を軽く発音します。", imgQuery: "たくさんの人々" },
+            { word: "flower", team: "ow", ipa: "フラワー", soundType: "アウの音 + r", category: "OU/OW Meadow", meaning: "花 (はな)", katakana: "フラワー", hint: "「フラゥ」と言った後に、舌先を浮かせて少し喉の奥に引く「r」を響かせてね。", imgQuery: "きれいなお花" },
+            { word: "clown", team: "ow", ipa: "クラウン", soundType: "アウの音", category: "OU/OW Meadow", meaning: "ピエロ・道化師", katakana: "クラウン", hint: "王冠のクラウン（crown）はRですが、こちらはLなので「クラゥン」と明るく舌をつけて。", imgQuery: "ピエロ道化師" },
+            { word: "blow", team: "ow", ipa: "ブロウ", soundType: "オウの音", category: "OU/OW Meadow", meaning: "吹く (ふく)", katakana: "ブロウ", hint: "「ブロー」と伸ばすのではなく、最後は少し口をすぼめて「ブロゥ」と発音しよう。", imgQuery: "たんぽぽ綿毛吹く" },
+            { word: "snow", team: "ow", ipa: "スノウ", soundType: "オウの音", category: "OU/OW Meadow", meaning: "雪 (ゆき)", katakana: "スノウ", hint: "「s」の息から始まり、最後は唇を丸めて「スノゥ」としっかりオウの音を出します。", imgQuery: "積もった雪" },
+            { word: "slow", team: "ow", ipa: "スロウ", soundType: "オウの音", category: "OU/OW Meadow", meaning: "遅い (おそい)", katakana: "スロウ", hint: "Lの音なので「スロゥ」と舌を上顎につけ、滑らかにオウの二重母音へつなげてね。", imgQuery: "カタツムリ" },
+            { word: "show", team: "ow", ipa: "ショウ", soundType: "オウの音", category: "OU/OW Meadow", meaning: "見せる (みせる)", katakana: "ショウ", hint: "「ショ」のあとに、しっかり「ゥ」とすぼめる音を意識して「ショゥ」と発音！", imgQuery: "手品発表会" },
+            { word: "grow", team: "ow", ipa: "グロウ", soundType: "オウの音", category: "OU/OW Meadow", meaning: "育つ・成長する", katakana: "グロウ", hint: "Rの音が含まれるので、「グロゥ」と発音するときに舌を奥に引く意識をしてね。", imgQuery: "植物の双葉" },
+
+            // OI/OY Sea (17)
+            { word: "coin", team: "oi", ipa: "コイン", soundType: "オイの音", category: "OI/OY Sea", meaning: "硬貨・コイン", katakana: "コイン", hint: "日本語の「コイン」よりも、「コ」をの側の奥をあけて響かせ、「コィン」と滑らせて。", imgQuery: "金貨硬貨" },
+            { word: "soil", team: "oi", ipa: "ソイル", soundType: "オイの音", category: "OI/OY Sea", meaning: "土壌・土", katakana: "ソイル", hint: "最後の「l」は舌先をしっかり前歯の後ろにつけて、少しこもった音で止めます。", imgQuery: "黒い土園芸" },
+            { word: "point", team: "oi", ipa: "ポイント", soundType: "オイの音", category: "OI/OY Sea", meaning: "点・指し示す", katakana: "ポイント", hint: "「ポィ」と一気に言ってから「ン」をはさみ、最後の「t」は一瞬息を止めるだけでOK！", imgQuery: "指さすマーク" },
+            { word: "voice", team: "oi", ipa: "ボイス", soundType: "オイの音", category: "OI/OY Sea", meaning: "声 (こえ)", katakana: "ボイス", hint: "「V」なので、上の前歯を下唇に軽く当てて振動させながら「ヴォィス」と発音！", imgQuery: "マイクで歌う" },
+            { word: "noise", team: "oi", ipa: "ノイズ", soundType: "オイの音", category: "OI/OY Sea", meaning: "雑音・物音", katakana: "ノイズ", hint: "最後の「se」はハチが飛ぶ音のように喉をブルブル震わせて「ズ」と発音してね。", imgQuery: "耳をふさぐ" },
+            { word: "join", team: "oi", ipa: "ジョイン", soundType: "オイの音", category: "OI/OY Sea", meaning: "参加する", katakana: "ジョイン", hint: "口を丸く突き出して「ジョィ」と発音し、最後に舌先をつけて「ン」と響かせよう。", imgQuery: "手をつなぐ" },
+            { word: "boil", team: "oi", ipa: "ボイル", soundType: "オイの音", category: "OI/OY Sea", meaning: "ゆでる・沸騰する", katakana: "ボイル", hint: "「ボィ」のあとに、舌の先を上の歯茎の裏にくっつけて、こもらせるように「ル」を溜めます。", imgQuery: "鍋のお湯沸騰" },
+            { word: "spoil", team: "oi", ipa: "スポイル", soundType: "オイの音", category: "OI/OY Sea", meaning: "台無しにする", katakana: "スポイル", hint: "「s」の息からすぐに「ポィル」とつなげます。最後の「l」を意識しよう。", imgQuery: "子供落書き" },
+            { word: "foil", team: "oi", ipa: "フォイル", soundType: "オイの音", category: "OI/OY Sea", meaning: "アルミホイル・箔", katakana: "フォイル", hint: "Fの発音（下唇を噛む）をしてから「フォィル」！lで舌先を上につけてね。", imgQuery: "アルミホイル" },
+            { word: "boy", team: "oy", ipa: "ボーい", soundType: "オイの音", category: "OI/OY Sea", meaning: "男の子", katakana: "ボーい", hint: "日本語のように「ボーい」と伸ばさずに、英語らしく「ボィ」と1拍で一気に発音！", imgQuery: "元気な男の子" },
+            { word: "toy", team: "oy", ipa: "トーい", soundType: "オイの音", category: "OI/OY Sea", meaning: "おもちゃ", katakana: "トーい", hint: "「ト」をはじくように言ってから「トィ」と滑らかに2つの母音を一拍で言おう。", imgQuery: "かわいいおもちゃ" },
+            { word: "joy", team: "oy", ipa: "ジョい", soundType: "オイの音", category: "OI/OY Sea", meaning: "喜び・嬉しさ", katakana: "ジョい", hint: "口を少し突き出して、一気に「ジョィ」！日本語のジョイより摩擦の強い音だよ。", imgQuery: "大喜びガッツポーズ" },
+            { word: "soy", team: "oy", ipa: "ソい", soundType: "オイの音", category: "OI/OY Sea", meaning: "大豆 (だいず)", katakana: "ソい", hint: "sの息の音をしっかり出して「ソィ」！醤油（soy sauce）のsoyだよ。", imgQuery: "大豆の実" },
+            { word: "annoy", team: "oy", ipa: "アノい", soundType: "オイの音", category: "OI/OY Sea", meaning: "イライラさせる", katakana: "アノい", hint: "最初の「ア」は小さく軽く言い、後ろの「ノィ」を強く感情をこめるように発音。", imgQuery: "ぷんぷん怒る" },
+            { word: "employ", team: "oy", ipa: "エンプロい", soundType: "オイの音", category: "OI/OY Sea", meaning: "雇う (やとう)", katakana: "エンプロい", hint: "「インプロィ」に近い音だよ。pの後にすぐ舌先を天井につけてlの音を出してね。", imgQuery: "仕事採用面接" },
+            { word: "destroy", team: "oy", ipa: "デストロい", soundType: "オイの音", category: "OI/OY Sea", meaning: "破壊する", katakana: "デストロい", hint: "「ディストゥロィ」に近い。tとrが重なるので、少し「チュ」に近い「ディストゥロィ」になるよ。", imgQuery: "積木を倒す" },
+            { word: "envoy", team: "oy", ipa: "エンボい", soundType: "オイの音", category: "OI/OY Sea", meaning: "使節・使者", katakana: "エンボい", hint: "「エンヴォィ」の「v」で下唇を噛みながら振動させて発音するのがポイント！", imgQuery: "外交官" },
+
+            // Rare Ruins (30)
+            { word: "cause", team: "au", ipa: "コーズ", soundType: "オーの音", category: "Rare Ruins", meaning: "原因・引き起こす", katakana: "コーズ", hint: "「コ」より少し口を開いた「コー」の後に、喉を震わせて「ズ」と濁らせます。", imgQuery: "原因を探す" },
+            { word: "caught", team: "au", ipa: "コート", soundType: "オーの音", category: "Rare Ruins", meaning: "捕まえた", katakana: "コート", hint: "洋服のコート（coat）と違って、こちらは口を大きく開けて発音する「コーッ(t)」だよ。", imgQuery: "魚釣り網" },
+            { word: "autumn", team: "au", ipa: "オータム", soundType: "オーの音", category: "Rare Ruins", meaning: "秋 (あき)", katakana: "オータム", hint: "アメリカ英語では、真ん中の「t」が優しく濁り「オーダム」に近い音に聞こえるよ。", imgQuery: "秋の紅葉もみじ" },
+            { word: "saw", team: "aw", ipa: "ソー", soundType: "オーの音", category: "Rare Ruins", meaning: "ノコギリ・見た", katakana: "ソー", hint: "日本語の「ソー」より口を大きく縦にあけて発音します。see（見る）の過去形！", imgQuery: "のこぎり" },
+            { word: "law", team: "aw", ipa: "ロー", soundType: "オーの音", category: "Rare Ruins", meaning: "法律 (ほうりつ)", katakana: "ロー", hint: "Lから始まるので、舌先をしっかり上につけてから「ロー」と深く響かせます。", imgQuery: "裁判所ハンマー" },
+            { word: "draw", team: "aw", ipa: "ドロー", soundType: "オーの音", category: "Rare Ruins", meaning: "描く (えがく)", katakana: "ドロー", hint: "dとrの組み合わせなので「ジュロー」に近い、こもったカッコいい音で始めて。", imgQuery: "画用紙お絵かき" },
+            { word: "straw", team: "aw", ipa: "ストロー", soundType: "オーの音", category: "Rare Ruins", meaning: "ストロー・わら", katakana: "ストロー", hint: "「s・t・r」が並ぶので「ストゥロー」と発音。これも少し「スチュロー」に聞こえるよ。", imgQuery: "ストロー" },
+            { word: "pie", team: "ie", ipa: "パイ", soundType: "アイの音", category: "Rare Ruins", meaning: "パイ", katakana: "パイ", hint: "「パ」の後に「イ」を優しく添えるだけ。一息で一気に「パィ」と発音してね。", imgQuery: "焼きたてパイ" },
+            { word: "tie", team: "ie", ipa: "タイ", soundType: "アイの音", category: "Rare Ruins", meaning: "ネクタイ・結ぶ", katakana: "タイ", hint: "舌先をしっかり上につけて、弾くように「タィ」と発音しよう。", imgQuery: "ネクタイ" },
+            { word: "die", team: "ie", ipa: "ダイ", soundType: "アイの音", category: "Rare Ruins", meaning: "死ぬ (しぬ)", katakana: "ダイ", hint: "舌先を押し当ててから「ダィ」と発音してね。染める（dye）と全く同じ発音だよ。", imgQuery: "ドクロ幽霊" },
+            { word: "flies", team: "ie", ipa: "フライズ", soundType: "アイの音", category: "Rare Ruins", meaning: "ハエ・飛ぶ(複数)", katakana: "フライズ", hint: "F（下唇を噛む）とL（舌を上につける）を素早くつなげてから「フラィズ」！", imgQuery: "飛んでいるハエ" },
+            { word: "thief", team: "ie", ipa: "シーフ", soundType: "長いイーの音", category: "Rare Ruins", meaning: "泥棒 (どろぼう)", katakana: "シーフ", hint: "最初の「th」は舌先を噛んで息を出す！最後は「F」で唇を噛んで息を出すので、息が大忙し！", imgQuery: "泥棒こそ泥" },
+            { word: "field", team: "ie", ipa: "フィールド", soundType: "長いイーの音", category: "Rare Ruins", meaning: "野原・フィールド", katakana: "フィールド", hint: "「F」の発声から「フィー」と伸ばし、最後は「ld」を舌をつけて「ル(d)」と。 ", imgQuery: "草原野原" },
+            { word: "chief", team: "ie", ipa: "チーフ", soundType: "長いイーの音", category: "Rare Ruins", meaning: "チーフ・責任者", katakana: "チーフ", hint: "口を突き出して「チーー」と言ってから、下唇を軽く噛んで「F」の息を出して止める。", imgQuery: "コック長シェフ" },
+            { word: "believe", team: "ie", ipa: "ビリーブ", soundType: "長いイーの音", category: "Rare Ruins", meaning: "信じる", katakana: "ビリーブ", hint: "「ビ・リーヴ」。「v」の音なので最後は上の歯で下唇を震わせるように発音しよう。", imgQuery: "約束信頼" },
+            { word: "vein", team: "ei", ipa: "ベイン", soundType: "エイの音", category: "Rare Ruins", meaning: "静脈・血管", katakana: "ベイン", hint: "「V」なので、下唇を前歯でこすりながら「ヴェィン」と二重母音で発音してね。", imgQuery: "手のひらの血管" },
+            { word: "weight", team: "ei", ipa: "ウェイト", soundType: "エイの音", category: "Rare Ruins", meaning: "重さ・体重", katakana: "ウェイト", hint: "「ウェイ」と唇を丸めてから、最後に「t」の息を破裂させて「ウェイッ(t)」。", imgQuery: "体重計ヘルスメーター" },
+            { word: "reign", team: "ei", ipa: "レイン", soundType: "エイの音", category: "Rare Ruins", meaning: "支配する", katakana: "レイン", hint: "雨の「rain」と全く同じ発音！Rの口（ゥ）から「ゥレィン」と滑らかに発音してね。", imgQuery: "王冠王様" },
+            { word: "ceiling", team: "ei", ipa: "シーリング", soundType: "長いイーの音", category: "Rare Ruins", meaning: "天井 (てんじょう)", katakana: "シーリング", hint: "「スィー」と鋭く伸ばし、lの音「リング」につなげます。ngは鼻から抜ける音。", imgQuery: "天井ライト" },
+            { word: "receive", team: "ei", ipa: "レシーブ", soundType: "長いイーの音", category: "Rare Ruins", meaning: "受け取る", katakana: "レシーブ", hint: "「リ・スィーヴ」。真ん中のスィを強く発音し、最後は下唇を優しく震わせます。", imgQuery: "プレゼントもらう" },
+            { word: "receipt", team: "ei", ipa: "レシート", soundType: "長いイーの音", category: "Rare Ruins", meaning: "領収書・レシート", katakana: "レシート", hint: "実は「p」のスペルが入っているけれど、発音しないよ！「リ・スィート」と発音しよう。", imgQuery: "お買い物レシート" },
+            { word: "juice", team: "ui", ipa: "ジュース", soundType: "長いウーの音", category: "Rare Ruins", meaning: "ジュース", katakana: "ジュース", hint: "日本語の「ジュー」より口をすぼめて突き出し、最後は「s」の強い息の音で「ス」。", imgQuery: "オレンジジュース" },
+            { word: "fruit", team: "ui", ipa: "フルーツ", soundType: "長いウーの音", category: "Rare Ruins", meaning: "果物 (くだもの)", katakana: "フルーツ", hint: "最後は日本語の「ツ」にならないように、息だけの「t（トゥ）」と短く止めるのが本物！", imgQuery: "たくさんの果物" },
+            { word: "suit", team: "ui", ipa: "スーツ", soundType: "長いウーの音", category: "Rare Ruins", meaning: "スーツ・似合う", katakana: "スーツ", hint: "「ス」の息の後、丸い唇で「スーー」と伸ばし、最後は「t」の息だけで止めます。", imgQuery: "ビジネススーツ" },
+            { word: "cruise", team: "ui", ipa: "クルーズ", soundType: "長いウーの音", category: "Rare Ruins", meaning: "クルーズ船", katakana: "クルーズ", hint: "「ク」は息だけ。すぐにRの口で「ルーズ」！最後は喉をしっかり鳴らして「ズ」と濁るよ。", imgQuery: "大きなクルーズ船" },
+            { word: "bruise", team: "ui", ipa: "ブルーズ", soundType: "長いウーの音", category: "Rare Ruins", meaning: "青あざ", katakana: "ブルーズ", hint: "音楽のブルース（blues）に似ていますが、rの音なので舌を奥に引いて「ブルー(ズ)」！", imgQuery: "膝の青あざ" },
+            { word: "baa", team: "aa", ipa: "バー", soundType: "長母音アの音", category: "Rare Ruins", meaning: "メェー (ひつじのなき声)", katakana: "バー", hint: "ひつじの鳴き声。口を大きく開けて長めに「バーー」と深く発音するのがポイントです。", imgQuery: "モコモコひつじ" },
+            { word: "bazaar", team: "aa", ipa: "バザー", soundType: "長母音アの音", category: "Rare Ruins", meaning: "バザー・市場", katakana: "バザー", hint: "「バ・ザァー(r)」と、後半の「ザー」の部分を強く、最後はrの響きを入れます。", imgQuery: "フリーマーケット" },
+            { word: "radii", team: "ii", ipa: "レイディアイ", soundType: "例外: イ・アイの音", category: "Rare Ruins", meaning: "半径 (複数形)", katakana: "レイディアイ", hint: "再生可能なスペル！最後の「ii」は「イー・アイ」と分かれて「レイディ・アイ」と発音してね。", imgQuery: "円の半径" },
+            { word: "skiing", team: "ii", ipa: "スキーイング", soundType: "例外: イ・イの音", category: "Rare Ruins", meaning: "スキーすること", katakana: "スキーイング", hint: "ski（スキー）の語尾にingがついたよ。「スキー・イン(グ)」と滑らかに2つのiを分けて発音。", imgQuery: "スキー滑る" }
+        ];
+
+        /* ------------------ STATE VARIABLES ------------------ */
+        let userStats = {
+            xp: 0,
+            mastered: new Set(),
+            streak: 1,
+            lastPlayed: null
+        };
+
+        // Screen state indicators
+        let activeStudioWord = null;
+        let isRecording = false;
+        let speechRecognitionEngine = null;
+
+        // Waveform parameters
+        let audioContext, analyser, dataArray, canvasCtx, canvasElement, drawVisual;
+
+        // Mode 2: Listening Round
+        let listeningCurrentWord = null;
+        let listeningStats = { correct: 0, failed: 0, round: 1, limit: 10 };
+
+        // Mode 3: Speaking Round
+        let speakingCurrentWord = null;
+
+        // Mode 4: General Vowel Team Sorter State
+        let sorterTarget = null;
+        let sorterScore = 0;
+        let sorterTotalTested = 0;
+        let sorterOptions = [];
+
+        /* ------------------ APP BOOTSTRAP ------------------ */
+        window.onload = function() {
+            loadLocalState();
+            populateStudioList();
+            initSpeechRecognition();
+            updateDashboardCounters();
+            
+            // Default load
+            switchTab('studio');
+        };
+
+        /* ------------------ STREAMING_CHUNK:Preparing utility and URL generation logic... --> */
+        /* ------------------ GOOGLE IMAGE LINK GENERATOR ------------------ */
+        /**
+         * Dynamic safe search query formulation for child learners
+         */
+        function configureGoogleSearchUrl(wordObj) {
+            if (!wordObj) return "#";
+            // Combine English word and focused Japanese tag for pristine kid-safe educational search results
+            const query = encodeURIComponent(`${wordObj.word} ${wordObj.imgQuery}`);
+            return `https://www.google.com/search?tbm=isch&q=${query}&safe=active`;
+        }
+
+        function updateSearchButtons(wordObj) {
+            const url = configureGoogleSearchUrl(wordObj);
+            
+            const studioBtn = document.getElementById('studio-google-search-btn');
+            if (studioBtn) studioBtn.href = url;
+
+            const listenBtn = document.getElementById('listen-google-search-btn');
+            if (listenBtn) listenBtn.href = url;
+
+            const speakBtn = document.getElementById('speak-google-search-btn');
+            if (speakBtn) speakBtn.href = url;
+
+            const sorterBtn = document.getElementById('sorter-google-search-btn');
+            if (sorterBtn) sorterBtn.href = url;
+        }
+
+        // Progress loader
+        function loadLocalState() {
+            const savedState = localStorage.getItem('vowel_voyager_progress_jp_v1');
+            if (savedState) {
+                try {
+                    const parsed = JSON.parse(savedState);
+                    userStats.xp = parsed.xp || 0;
+                    userStats.streak = parsed.streak || 1;
+                    userStats.lastPlayed = parsed.lastPlayed || null;
+                    if (parsed.mastered) {
+                        userStats.mastered = new Set(parsed.mastered);
+                    }
+                } catch(e) {
+                    console.error("Failed to parse game states", e);
+                }
+            }
+        }
+
+        // Save progress
+        function saveLocalState() {
+            const serialized = {
+                xp: userStats.xp,
+                streak: userStats.streak,
+                lastPlayed: userStats.lastPlayed,
+                mastered: Array.from(userStats.mastered)
+            };
+            localStorage.setItem('vowel_voyager_progress_jp_v1', JSON.stringify(serialized));
+        }
+
+        // Dashboard Display updater
+        function updateDashboardCounters() {
+            document.getElementById('xp-counter').innerText = userStats.xp;
+            document.getElementById('words-mastered').innerText = userStats.mastered.size;
+            document.getElementById('streak-counter').innerText = userStats.streak;
+        }
+
+        // Pop up toast
+        function showNotification(title, message, iconType = "success") {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+
+            toastTitle.innerText = title;
+            toastMessage.innerText = message;
+
+            if (iconType === "success") {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i>`;
+                toast.className = "fixed bottom-4 right-4 z-[9999] transform translate-y-0 opacity-100 transition-all duration-300 bg-white border-3 border-emerald-400 shadow-2xl p-4 rounded-3xl flex items-center gap-3 max-w-sm";
+            } else if (iconType === "error") {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500"></i>`;
+                toast.className = "fixed bottom-4 right-4 z-[9999] transform translate-y-0 opacity-100 transition-all duration-300 bg-white border-3 border-rose-400 shadow-2xl p-4 rounded-3xl flex items-center gap-3 max-w-sm";
+            } else {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-info text-indigo-500"></i>`;
+                toast.className = "fixed bottom-4 right-4 z-[9999] transform translate-y-0 opacity-100 transition-all duration-300 bg-white border-3 border-indigo-400 shadow-2xl p-4 rounded-3xl flex items-center gap-3 max-w-sm";
+            }
+            
+            setTimeout(() => {
+                toast.className = "fixed bottom-4 right-4 z-[9999] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-white border-3 border-slate-300 shadow-2xl p-4 rounded-3xl flex items-center gap-3 max-w-sm";
+            }, 3000);
+        }
+
+        /* ------------------ STREAMING_CHUNK:Managing screen view routers... --> */
+        /* ------------------ TAB SYSTEM NAVIGATION ------------------ */
+        function switchTab(tabName) {
+            // Normalize buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 rounded-2xl font-black text-sm transition-all duration-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800";
+            });
+            document.querySelectorAll('.screen-view').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+
+            // Activate chosen tab style
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 rounded-2xl font-black text-sm transition-all duration-200 bg-indigo-500 text-white shadow-[0_4px_0_0_#312e81]";
+
+            const targetScreen = document.getElementById(`screen-${tabName}`);
+            targetScreen.classList.remove('hidden');
+
+            // Setup triggers
+            if (tabName === 'studio') {
+                populateStudioList();
+            } else if (tabName === 'listening') {
+                resetListeningChallenge();
+            } else if (tabName === 'speaking') {
+                startSpeakingArenaWord();
+                initWaveformCanvas();
+            } else if (tabName === 'vowel-sorter') {
+                resetVowelSorter();
+            }
+        }
+
+        /* ------------------ SCREEN 1: STUDY STUDIO LOGIC ------------------ */
+        function populateStudioList() {
+            const filterValue = document.getElementById('vowel-world-filter').value;
+            const container = document.getElementById('studio-word-list');
+            container.innerHTML = "";
+
+            const words = filterValue === "all" 
+                ? wordsDatabase 
+                : wordsDatabase.filter(w => w.category === filterValue);
+
+            words.forEach(wordObj => {
+                const isSelected = activeStudioWord && activeStudioWord.word === wordObj.word;
+                const btn = document.createElement('button');
+                
+                btn.className = "flex items-center justify-between p-3.5 rounded-2xl border-3 transition-all text-left w-full " + 
+                    (isSelected
+                        ? "bg-indigo-50 border-indigo-400 text-indigo-900 shadow-md scale-[1.01]"
+                        : "bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-700");
+                
+                btn.onclick = () => selectStudioWord(wordObj);
+
+                const masteredTag = userStats.mastered.has(wordObj.word) 
+                    ? `<span class="text-emerald-500 text-lg" title="マスター！"><i class="fa-solid fa-circle-check"></i></span>` 
+                    : `<span class="text-slate-300 text-lg"><i class="fa-regular fa-circle"></i></span>`;
+
+                btn.innerHTML = `
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-lg tracking-wide text-slate-800">${wordObj.word} <span class="text-xs font-bold text-slate-400 ml-1">(${wordObj.meaning})</span></span>
+                        <span class="text-sm font-extrabold text-teal-500">${wordObj.katakana}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-black uppercase text-indigo-700 bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded-md">${wordObj.team}</span>
+                        ${masteredTag}
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function filterVowelWorld() {
+            populateStudioList();
+        }
+
+        /* ------------------ STREAMING_CHUNK:Initializing Studio details and interactions... --> */
+        function selectStudioWord(wordObj) {
+            activeStudioWord = wordObj;
+            
+            // Re-render
+            populateStudioList();
+
+            document.getElementById('studio-empty').classList.add('hidden');
+            document.getElementById('studio-active').classList.remove('hidden');
+
+            document.getElementById('active-category').innerText = getFriendlyCategoryJp(wordObj.category);
+            document.getElementById('active-team').innerText = `つづり: ${wordObj.team.toUpperCase()}`;
+            document.getElementById('active-word').innerText = wordObj.word;
+            document.getElementById('active-ipa').innerText = wordObj.katakana; // Katakana directly as prime indicator
+            document.getElementById('active-meaning').innerText = wordObj.meaning;
+            document.getElementById('vowel-rules-explanation').innerText = wordObj.hint;
+
+            // Trigger Google Search Target Bindings
+            updateSearchButtons(wordObj);
+
+            // Hide previous results
+            document.getElementById('speech-feedback').classList.add('hidden');
+        }
+
+        function getFriendlyCategoryJp(category) {
+            const trans = {
+                "EE Jungle": "🌳 EEのジャングル",
+                "OO Cave": "💎 OOのどうくつ",
+                "EA Highlands": "⛰️ EAのこうげん",
+                "AI/AY Valley": "🌾 AI/AYのたに",
+                "OA Forest": "🍁 OAのもり",
+                "OU/OW Meadow": "🌼 OU/OWの草原",
+                "OI/OY Sea": "⛵ OI/OYのうみ",
+                "Rare Ruins": "🏛️ めずらしい遺跡"
+            };
+            return trans[category] || category;
+        }
+
+        // Web TTS Speech Synthesizer
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.75; // Slower cadence so kids can dissect sounds
+                
+                const voices = window.speechSynthesis.getVoices();
+                const englishVoice = voices.find(v => v.lang.startsWith('en-US') && v.name.includes('Google')) 
+                    || voices.find(v => v.lang.startsWith('en-US')) 
+                    || voices[0];
+                if (englishVoice) utterance.voice = englishVoice;
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showNotification("音声エラー", "ブラウザが声の再生に対応していないみたい。", "error");
+            }
+        }
+
+        function speakActiveWord() {
+            if (activeStudioWord) {
+                speakWord(activeStudioWord.word);
+            }
+        }
+
+        /* ------------------ STREAMING_CHUNK:Configuring speech to text system... --> */
+        /* ------------------ SPEECH RECOGNITION (MIC) ENGINE ------------------ */
+        function initSpeechRecognition() {
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (window.SpeechRecognition) {
+                speechRecognitionEngine = new window.SpeechRecognition();
+                speechRecognitionEngine.continuous = false;
+                speechRecognitionEngine.lang = 'en-US';
+                speechRecognitionEngine.interimResults = false;
+                speechRecognitionEngine.maxAlternatives = 1;
+            }
+        }
+
+        function micActiveWord() {
+            if (!speechRecognitionEngine) {
+                showNotification("マイクが使えません", "お使いの端末はマイク認識に対応していないようです。", "error");
+                return;
+            }
+            if (isRecording) return;
+
+            isRecording = true;
+            const micBtnText = document.getElementById('mic-btn-text');
+            const micStatusIcon = document.getElementById('mic-status-icon');
+            const activeMicBtn = document.getElementById('active-mic-btn');
+
+            micBtnText.innerText = "きいているよ...！";
+            activeMicBtn.classList.remove('bg-teal-500', 'hover:bg-teal-400');
+            activeMicBtn.classList.add('bg-rose-500', 'hover:bg-rose-400');
+            micStatusIcon.className = "w-8 h-8 rounded-full bg-white/30 flex items-center justify-center text-white animate-ping";
+
+            speechRecognitionEngine.start();
+
+            speechRecognitionEngine.onresult = (event) => {
+                const speechResult = event.results[0][0].transcript.toLowerCase().trim();
+                const targetWord = activeStudioWord.word.toLowerCase();
+                
+                evaluateSpeechMatch(speechResult, targetWord);
+            };
+
+            speechRecognitionEngine.onspeechend = () => {
+                speechRecognitionEngine.stop();
+            };
+
+            speechRecognitionEngine.onerror = () => {
+                stopMicUI();
+                showNotification("おとがきこえません", "マイクの許可を確認するか、もっとハッキリ大きな声で言ってみてね！", "info");
+            };
+
+            speechRecognitionEngine.onend = () => {
+                stopMicUI();
+            };
+        }
+
+        function stopMicUI() {
+            isRecording = false;
+            const micBtnText = document.getElementById('mic-btn-text');
+            const micStatusIcon = document.getElementById('mic-status-icon');
+            const activeMicBtn = document.getElementById('active-mic-btn');
+
+            micBtnText.innerText = "発音のれんしゅう";
+            activeMicBtn.classList.add('bg-teal-500', 'hover:bg-teal-400');
+            activeMicBtn.classList.remove('bg-rose-500', 'hover:bg-rose-400');
+            micStatusIcon.className = "w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-teal-100";
+        }
+
+        function evaluateSpeechMatch(spoken, target) {
+            const container = document.getElementById('speech-feedback');
+            const recognizedText = document.getElementById('recognized-text');
+            const badge = document.getElementById('accuracy-badge');
+            const insight = document.getElementById('accuracy-insight');
+
+            container.classList.remove('hidden');
+            recognizedText.innerText = spoken;
+
+            if (spoken === target || spoken.includes(target)) {
+                badge.className = "bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black px-2.5 py-0.5 rounded-full";
+                badge.innerText = "大せいかい！ 👑";
+                insight.innerText = "完ぺきです！ネイティブの発音にそっくり！";
+                
+                // Reward logic
+                if (!userStats.mastered.has(target)) {
+                    userStats.mastered.add(target);
+                    userStats.xp += 20;
+                    showNotification("新しい単語をゲット！", `+20 XP: 「${target}」の発音ができるようになったよ！`, "success");
+                    updateDashboardCounters();
+                    saveLocalState();
+                    populateStudioList();
+                }
+            } else {
+                badge.className = "bg-amber-100 text-amber-700 border border-amber-300 text-xs font-black px-2.5 py-0.5 rounded-full";
+                badge.innerText = "あとすこし！";
+                insight.innerText = `「${spoken}」のように聞こえたよ。おてほんをもう一度きいて挑戦してね！`;
+            }
+        }
+
+        /* ------------------ STREAMING_CHUNK:Configuring Mode 2 Listening Challenge... --> */
+        /* ------------------ SCREEN 2: LISTEN & MATCH LOGIC ------------------ */
+        function resetListeningChallenge() {
+            listeningStats.correct = 0;
+            listeningStats.failed = 0;
+            listeningStats.round = 1;
+            
+            document.getElementById('listen-correct').innerText = "0";
+            document.getElementById('listen-failed').innerText = "0";
+            document.getElementById('listen-round-limit').innerText = listeningStats.limit;
+
+            // Hide photo buttons initially
+            document.getElementById('listen-img-container').classList.add('hidden');
+
+            loadNextListeningRound();
+        }
+
+        function loadNextListeningRound() {
+            document.getElementById('next-listening-btn').disabled = true;
+            document.getElementById('listen-guide-msg').innerHTML = `<span class="text-sm font-black text-slate-500">おとをよくきいてスペルをえらんでね！</span>`;
+            
+            // Hide image link until they answer
+            document.getElementById('listen-img-container').classList.add('hidden');
+
+            // Find random test target
+            const randIndex = Math.floor(Math.random() * wordsDatabase.length);
+            listeningCurrentWord = wordsDatabase[randIndex];
+
+            // Auto playback prompt
+            setTimeout(() => {
+                playListeningAudio();
+            }, 600);
+
+            // Generate distractors
+            let choices = [listeningCurrentWord.word];
+            const sameTeamPool = wordsDatabase.filter(w => w.team === listeningCurrentWord.team && w.word !== listeningCurrentWord.word);
+            
+            while (choices.length < 4) {
+                let candidate;
+                if (sameTeamPool.length >= 3 && Math.random() > 0.3) {
+                    candidate = sameTeamPool[Math.floor(Math.random() * sameTeamPool.length)].word;
+                } else {
+                    candidate = wordsDatabase[Math.floor(Math.random() * wordsDatabase.length)].word;
+                }
+                if (!choices.includes(candidate)) {
+                    choices.push(candidate);
+                }
+            }
+
+            choices.sort(() => Math.random() - 0.5);
+
+            // Print choices to layout
+            const optionsBox = document.getElementById('listening-options-box');
+            optionsBox.innerHTML = "";
+
+            choices.forEach(choice => {
+                const fullItem = wordsDatabase.find(w => w.word === choice) || { meaning: "" };
+                const btn = document.createElement('button');
+                btn.className = "listening-option-btn bouncy-btn w-full bg-white hover:bg-slate-50 border-3 border-slate-200 p-4 rounded-2xl text-lg font-black text-slate-700 transition-all flex flex-col justify-center items-start gap-1 shadow-[0_4px_0_0_#e2e8f0]";
+                btn.onclick = () => checkListeningAnswer(choice, btn);
+                btn.innerHTML = `
+                    <div class="flex justify-between items-center w-full">
+                        <span class="text-2xl font-black text-slate-800">${choice}</span>
+                        <span class="text-[10px] text-indigo-700 font-extrabold bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md">チーム: ${fullItem.team ? fullItem.team.toUpperCase() : ""}</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">いみ: ${fullItem.meaning}</span>
+                `;
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function playListeningAudio() {
+            if (listeningCurrentWord) {
+                speakWord(listeningCurrentWord.word);
+            }
+        }
+
+        function checkListeningAnswer(selected, selectedBtn) {
+            // Disable actions after single attempt
+            document.querySelectorAll('.listening-option-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            });
+
+            const correct = listeningCurrentWord.word;
+            document.getElementById('next-listening-btn').disabled = false;
+
+            // Activate Google Search Visual integration on correctness validation
+            const searchContainer = document.getElementById('listen-img-container');
+            searchContainer.classList.remove('hidden');
+            updateSearchButtons(listeningCurrentWord);
+
+            if (selected === correct) {
+                selectedBtn.className = "listening-option-btn w-full bg-emerald-100 border-3 border-emerald-400 p-4 rounded-2xl text-left transition-all flex flex-col justify-center items-start gap-1 shadow-md scale-[1.02] text-emerald-900";
+                selectedBtn.innerHTML += `<div class="text-right w-full text-emerald-600 text-sm font-black mt-1"><i class="fa-solid fa-circle-check"></i> せいかい！</div>`;
+                
+                listeningStats.correct++;
+                document.getElementById('listen-correct').innerText = listeningStats.correct;
+                
+                userStats.xp += 10;
+                updateDashboardCounters();
+                saveLocalState();
+                
+                document.getElementById('listen-guide-msg').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 text-lg mr-1"></i> <span class="text-emerald-600 font-black">せいかい！ +10 XP</span>`;
+            } else {
+                selectedBtn.className = "listening-option-btn w-full bg-rose-100 border-3 border-rose-400 p-4 rounded-2xl text-left transition-all flex flex-col justify-center items-start gap-1 shadow-md scale-[1.02] text-rose-900";
+                selectedBtn.innerHTML += `<div class="text-right w-full text-rose-500 text-sm font-black mt-1"><i class="fa-solid fa-circle-xmark"></i> おしい！</div>`;
+
+                // Highlight correct button
+                document.querySelectorAll('.listening-option-btn').forEach(btn => {
+                    if (btn.innerText.includes(correct)) {
+                        btn.classList.remove('opacity-50');
+                        btn.className = "listening-option-btn w-full bg-emerald-50 border-3 border-emerald-400 p-4 rounded-2xl text-left transition-all flex flex-col justify-center items-start gap-1";
+                        btn.innerHTML += `<div class="text-right w-full text-emerald-600 text-xs font-black mt-1"><i class="fa-solid fa-circle-check"></i> こっちが正解だよ！</div>`;
+                    }
+                });
+
+                listeningStats.failed++;
+                document.getElementById('listen-failed').innerText = listeningStats.failed;
+                document.getElementById('listen-guide-msg').innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 text-lg mr-1"></i> <span class="text-rose-500 font-black">どんまい！つぎがんばろう！</span>`;
+            }
+        }
+
+        function nextListeningRound() {
+            listeningStats.round++;
+            const remaining = listeningStats.limit - (listeningStats.round - 1);
+            document.getElementById('listen-round-limit').innerText = Math.max(0, remaining);
+
+            if (listeningStats.round > listeningStats.limit) {
+                showNotification(
+                    "クリア！ 🎉", 
+                    `10問中 ${listeningStats.correct}問 せいかいできたよ！がんばったね！`, 
+                    "info"
+                );
+                resetListeningChallenge();
+            } else {
+                loadNextListeningRound();
+            }
+        }
+
+        /* ------------------ STREAMING_CHUNK:Configuring Mode 3 Speaking Arena... --> */
+        /* ------------------ SCREEN 3: SPEECH ARENA LOGIC ------------------ */
+        function startSpeakingArenaWord() {
+            const randIndex = Math.floor(Math.random() * wordsDatabase.length);
+            speakingCurrentWord = wordsDatabase[randIndex];
+
+            document.getElementById('speak-category').innerText = getFriendlyCategoryJp(speakingCurrentWord.category);
+            document.getElementById('speak-target-word').innerText = speakingCurrentWord.word;
+            document.getElementById('speak-target-ipa').innerText = speakingCurrentWord.katakana; // Simple Katakana spelling representation
+            document.getElementById('speak-target-meaning').innerText = speakingCurrentWord.meaning;
+
+            // Configure direct search button targeting
+            updateSearchButtons(speakingCurrentWord);
+
+            // Clean previous metrics
+            document.getElementById('speak-captured').innerText = "...";
+            document.getElementById('speak-analysis-details').innerText = "マイクを押して発音してみてね！";
+            setSpeakingStars(0);
+        }
+
+        function speakTargetWord() {
+            if (speakingCurrentWord) {
+                speakWord(speakingCurrentWord.word);
+            }
+        }
+
+        function setSpeakingStars(starCount) {
+            const starBox = document.getElementById('star-rating-box');
+            starBox.innerHTML = "";
+            for (let i = 1; i <= 5; i++) {
+                if (i <= starCount) {
+                    starBox.innerHTML += `<i class="fa-solid fa-star text-amber-400 animate-bounce"></i>`;
+                } else {
+                    starBox.innerHTML += `<i class="fa-solid fa-star text-slate-200"></i>`;
+                }
+            }
+        }
+
+        function toggleSpeakingMic() {
+            if (!speechRecognitionEngine) {
+                showNotification("エラー", "この端末はマイク判定に対応していないようです。", "error");
+                return;
+            }
+
+            if (isRecording) {
+                speechRecognitionEngine.stop();
+                return;
+            }
+
+            isRecording = true;
+            const statusMsg = document.getElementById('speak-status-msg');
+            const micTrigger = document.getElementById('speak-mic-trigger');
+            const micIcon = document.getElementById('speak-mic-icon');
+            const pulse = document.getElementById('speak-pulse');
+
+            statusMsg.innerText = "きいているよ...！ どうぞ！";
+            micTrigger.className = "bouncy-btn-orange w-24 h-24 rounded-full bg-rose-500 text-white text-4xl shadow-lg transition-all flex items-center justify-center relative scale-105";
+            micIcon.className = "fa-solid fa-stop";
+            pulse.classList.remove('hidden');
+
+            speechRecognitionEngine.start();
+
+            speechRecognitionEngine.onresult = (event) => {
+                const speechResult = event.results[0][0].transcript.toLowerCase().trim();
+                const targetWord = speakingCurrentWord.word.toLowerCase();
+
+                document.getElementById('speak-captured').innerText = speechResult;
+                
+                if (speechResult === targetWord || speechResult.includes(targetWord)) {
+                    setSpeakingStars(5);
+                    document.getElementById('speak-analysis-details').innerText = "パーフェクト！英語の発音が完璧です！ +25 XP!";
+                    
+                    userStats.xp += 25;
+                    updateDashboardCounters();
+                    saveLocalState();
+                } else {
+                    setSpeakingStars(2);
+                    document.getElementById('speak-analysis-details').innerText = `「${speechResult}」と聞こえたよ。おてほんをきいて練習しよう！`;
+                }
+            };
+
+            speechRecognitionEngine.onerror = () => {
+                resetSpeakingMicUI();
+                showNotification("エラー", "声がきこえませんでした。静かな場所でもう一度やってみよう！", "error");
+            };
+
+            speechRecognitionEngine.onend = () => {
+                resetSpeakingMicUI();
+            };
+        }
+
+        function resetSpeakingMicUI() {
+            isRecording = false;
+            document.getElementById('speak-status-msg').innerText = "マイクボタンをおして、英語を話してね！";
+            const micTrigger = document.getElementById('speak-mic-trigger');
+            micTrigger.className = "bouncy-btn-green w-24 h-24 rounded-full bg-teal-500 hover:bg-teal-400 text-white text-4xl shadow-lg transition-all flex items-center justify-center relative";
+            document.getElementById('speak-mic-icon').className = "fa-solid fa-microphone";
+            document.getElementById('speak-pulse').classList.add('hidden');
+        }
+
+        function nextSpeakingRound() {
+            startSpeakingArenaWord();
+        }
+
+        // Simulated waveform loop drawing
+        function initWaveformCanvas() {
+            canvasElement = document.getElementById('mic-waveform');
+            canvasCtx = canvasElement.getContext('2d');
+            drawSimulatedWave();
+        }
+
+        function drawSimulatedWave() {
+            requestAnimationFrame(drawSimulatedWave);
+            if (!canvasCtx) return;
+
+            const width = canvasElement.width = canvasElement.clientWidth;
+            const height = canvasElement.height = canvasElement.clientHeight;
+
+            canvasCtx.fillStyle = '#f8fafc';
+            canvasCtx.fillRect(0, 0, width, height);
+
+            canvasCtx.lineWidth = 3;
+            canvasCtx.strokeStyle = isRecording ? '#f43f5e' : '#cbd5e1';
+
+            canvasCtx.beginPath();
+
+            const sliceWidth = width / 40;
+            let x = 0;
+
+            for (let i = 0; i < 40; i++) {
+                const amplitude = isRecording ? (Math.sin(i * 0.4 + Date.now() * 0.02) * (height / 3)) : (Math.sin(i * 0.1 + Date.now() * 0.003) * 2);
+                const y = (height / 2) + amplitude;
+
+                if (i === 0) {
+                    canvasCtx.moveTo(x, y);
+                } else {
+                    canvasCtx.lineTo(x, y);
+                }
+
+                x += sliceWidth;
+            }
+
+            canvasCtx.lineTo(width, height / 2);
+            canvasCtx.stroke();
+        }
+
+        /* ------------------ STREAMING_CHUNK:Configuring Sorter Game Logic... --> */
+        /* ------------------ SCREEN 4: VOWEL TEAM SORTER MINIGAME ------------------ */
+        function resetVowelSorter() {
+            sorterScore = 0;
+            sorterTotalTested = 0;
+            
+            document.getElementById('sorter-score').innerText = "0 / 10";
+            document.getElementById('left-bag').innerHTML = "";
+            document.getElementById('right-bag').innerHTML = "";
+
+            loadNextSorterWord();
+        }
+
+        function loadNextSorterWord() {
+            if (sorterTotalTested >= 10) {
+                showNotification("ゲームおわり！ 🏆", `10問中 ${sorterScore}問 をただしく仕分けできたよ！すご～い！`, "success");
+                resetVowelSorter();
+                return;
+            }
+
+            // Pick a random word from the database
+            const randIndex = Math.floor(Math.random() * wordsDatabase.length);
+            sorterTarget = wordsDatabase[randIndex];
+
+            // Render word info
+            const display = document.getElementById('sorter-word-display');
+            display.innerText = sorterTarget.word;
+            document.getElementById('sorter-word-meaning').innerText = sorterTarget.meaning;
+
+            // Bind google search query on word load
+            updateSearchButtons(sorterTarget);
+
+            display.classList.add('scale-105');
+            setTimeout(() => {
+                display.classList.remove('scale-105');
+            }, 150);
+
+            // Determine left vs right targeted chests
+            const correctTeam = sorterTarget.team.toUpperCase();
+            
+            // Build distractor team
+            const allTeams = ["EE", "OO", "EA", "AI", "AY", "OA", "OU", "OW", "OI", "OY", "AU", "IE", "EI", "UI"];
+            const availableTeams = allTeams.filter(t => t !== correctTeam && t !== getTwinTeam(correctTeam));
+            const wrongTeam = availableTeams[Math.floor(Math.random() * availableTeams.length)];
+
+            // Coin flip order placement
+            const coinFlip = Math.random() > 0.5;
+            if (coinFlip) {
+                sorterOptions = [correctTeam, wrongTeam]; // Correct is Left
+            } else {
+                sorterOptions = [wrongTeam, correctTeam]; // Correct is Right
+            }
+
+            document.getElementById('chest-left-title').innerText = `${sorterOptions[0]} チーム`;
+            document.getElementById('chest-right-title').innerText = `${sorterOptions[1]} チーム`;
+        }
+
+        function getTwinTeam(team) {
+            if (team === "AI") return "AY";
+            if (team === "AY") return "AI";
+            if (team === "OI") return "OY";
+            if (team === "OY") return "OI";
+            if (team === "OU") return "OW";
+            if (team === "OW") return "OU";
+            return team;
+        }
+
+        function playSorterWordAudio() {
+            if (sorterTarget) {
+                speakWord(sorterTarget.word);
+            }
+        }
+
+        // Drag handlers
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function handleDragStart(ev) {
+            ev.dataTransfer.setData("text", sorterTarget.word);
+        }
+
+        function handleDrop(ev, chestSide) {
+            ev.preventDefault();
+            evaluateSorterSort(chestSide);
+        }
+
+        // Click handler fallback for portable/touch tablets
+        function clickSortVowel(chestSide) {
+            evaluateSorterSort(chestSide);
+        }
+
+        function evaluateSorterSort(chosenSide) {
+            const word = sorterTarget.word;
+            const chosenOption = chosenSide === 'left' ? sorterOptions[0] : sorterOptions[1];
+            const targetTeam = sorterTarget.team.toUpperCase();
+            
+            const isCorrect = (chosenOption === targetTeam) || (getTwinTeam(chosenOption) === targetTeam);
+
+            if (isCorrect) {
+                sorterScore++;
+                userStats.xp += 15;
+                updateDashboardCounters();
+                saveLocalState();
+                showNotification("大せいかい！ 👑", `「${word}」はただしいグループにいられたよ！`, "success");
+
+                // Inject token badge into successful collection chest
+                const targetBag = chosenSide === 'left' ? 'left-bag' : 'right-bag';
+                const el = document.createElement('span');
+                el.className = "text-xs font-black bg-indigo-50 border-2 border-indigo-200 text-indigo-700 rounded-xl px-2.5 py-1 transition-transform hover:scale-105 shadow-sm";
+                el.innerText = `${word} (${targetTeam})`;
+                document.getElementById(targetBag).appendChild(el);
+            } else {
+                showNotification("おしい！ どんまい！", `「${word}」はべつのグループだったみたい。`, "error");
+            }
+
+            sorterTotalTested++;
+            document.getElementById('sorter-score').innerText = `${sorterScore} / 10`;
+            
+            // Advance sorter
+            loadNextSorterWord();
+        }
+    </script>
+</body>
+</html>
